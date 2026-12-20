@@ -21,6 +21,8 @@ There are no published mod releases yet. The current repository is a code-free t
 - Proposed implementation testing strategy and CI requirements; these remain unimplemented and subject to future design approval.
 - AI contributor guidance in `AGENTS.md`.
 - WotL Restoration research notes identifying the Falls and chapel text-to-event associations, with unverified integration details clearly marked.
+- Approved research/planning design for the Delita, Milleuda, Ovelia, and Wiegraf recruitment arcs, including Ovelia's named exclusive magic variants, with implementation still gated on technical feasibility and separate approval.
+- Research register covering campaign chronology, event insertion conflicts, battle/roster risks (including the universal no-duplicate guest rule), candidate modding mechanisms, visual provenance, and unresolved runtime gates; no implementation or gameplay validation is claimed.
 - Ecosystem and development-tool acknowledgements in `CREDITS.md`, distinguishing actual research use from planned runtime dependencies.
 - Third-party notice inventory and redistribution requirements, including unresolved permission for direct WotL Restoration reuse.
 - MIT License for original project code and documentation, without relicensing third-party material.
