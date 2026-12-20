@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project will be documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+There are no published mod releases yet. The current repository is documentation-only, not a playable mod.
+
+## [Unreleased]
+
+### Added
+
+- Independent FFT Story Recruits repository for the Delita, Milleuda, and Ovelia recruitment project.
+- Documentation-only initial template on `main`; implementation and its future feature branch are intentionally deferred.
+- Project overview and explicit separation from the Legendary Jobs technical reference.
+- Draft object-oriented C# foundation design with a hexagonal core, application layer, explicit plugins, adapters, and a Reloaded-II host.
+- Proposed native OpenCode V2 workflow, testing strategy, and CI requirements; these remain unimplemented and subject to design approval.
+- AI contributor guidance in `AGENTS.md`.
+- WotL Restoration research notes identifying the Falls and chapel text-to-event associations, with unverified integration details clearly marked.
+- Ecosystem and development-tool acknowledgements in `CREDITS.md`, distinguishing actual research use from planned runtime dependencies.
+- Third-party notice inventory and redistribution requirements, including unresolved permission for direct WotL Restoration reuse.
+- MIT License for original project code and documentation, without relicensing third-party material.
+
+[Unreleased]: https://github.com/unesprodrigofct/fft-story-recruits/commits/main

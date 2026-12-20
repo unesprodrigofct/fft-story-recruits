@@ -6,6 +6,12 @@ An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project foc
 
 **Design phase.** This repository currently contains project documentation, not a playable mod. The C# solution, adapters, plugins, OpenCode configuration, and CI described in the proposed design have not been implemented.
 
+## Repository workflow
+
+The initial `main` branch is a documentation-only project template: overview, contributor instructions, license, credits, third-party notices, changelog, research, and a draft design.
+
+No C# files, projects, runtime hooks, or gameplay implementation belong to this initial template. Create a feature branch for implementation later, after the relevant design is approved. No feature branch has been created yet.
+
 ## Requested features
 
 - Recruit Delita after Chapter 1, with story-driven job progression.
@@ -23,6 +29,8 @@ C# with object-oriented design and a modular hexagonal architecture: a game-inde
 - [Repository and architecture design](docs/superpowers/specs/2026-12-19-repository-foundation-design.md) — draft awaiting approval.
 - [WotL Restoration research](docs/research/wotl-restoration.md).
 - [Credits and reuse status](CREDITS.md).
+- [Third-party notices and redistribution inventory](THIRD_PARTY_NOTICES.md).
+- [Changelog](CHANGELOG.md).
 - [AI contributor instructions](AGENTS.md).
 
 ## References, not dependencies
@@ -31,3 +39,7 @@ C# with object-oriented design and a modular hexagonal architecture: a game-inde
 - [WotL Restoration](https://www.nexusmods.com/finalfantasytacticstheivalicechronicles/mods/33), by Dana Crysalis, is a research reference. No files from it are included.
 
 Do not commit game files, extracted third-party mods, credentials, private saves, or unapproved copied assets. Third-party reuse requires applicable permission, provenance, and attribution; see [CREDITS.md](CREDITS.md).
+
+## License
+
+Original project code and documentation are licensed under [MIT](LICENSE). Game content, other mods, upstream code, and third-party assets retain their own rights and terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

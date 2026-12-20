@@ -26,7 +26,7 @@ The repository is private. The existing `fft-job-expansion` project is reference
 - Project-local OpenCode V2 instructions, commands, read-only review/research agents, and conservative permissions.
 - Automated unit, adapter-contract, architecture, and repository/configuration checks.
 - CI with least-privilege permissions and no game assets or installation paths.
-- Traceable design decisions, research evidence, limitations, and credits.
+- Traceable design decisions, research evidence, limitations, credits, and an accurate `CHANGELOG.md`.
 
 ### Non-goals for this foundation
 
@@ -58,6 +58,9 @@ fft-story-recruits/
   AGENTS.md
   README.md
   CREDITS.md
+  THIRD_PARTY_NOTICES.md
+  LICENSE
+  CHANGELOG.md
   CONTRIBUTING.md
   opencode.jsonc
   .opencode/
@@ -180,9 +183,17 @@ Do not settle these open gameplay questions by hardcoding guessed IDs during sca
 
 ## 10. Provenance and release constraints
 
-Maintain `CREDITS.md` and research source/version records from the beginning. Direct reuse of WotL Restoration files remains gated on applicable permission. Credit alone is insufficient.
+Maintain `CREDITS.md` and research source/version records from the beginning. Credit the entire ecosystem actually used, including Reloaded-II, FFTIVC Mod Loader, Mod Studio Framework, relevant tools, and optional hook/scanning libraries only if adopted. Distinguish actual development usage, runtime dependencies, reference-only material, and planned integrations.
 
-The foundation must compile and test without proprietary or extracted third-party files. It must neither download those inputs automatically nor redistribute them. Select a license for original project code before a public release; no third-party license is inherited by assumption.
+Maintain `THIRD_PARTY_NOTICES.md` for copied, adapted, or bundled components. Record exact versions, upstream/copyright notices, verified terms, affected files, required license texts, applicable transitive dependencies, and any source-availability obligations. Include required notices in release packages, not only the repository.
+
+Direct reuse of WotL Restoration files remains gated on applicable permission. Credit alone is insufficient.
+
+The foundation must compile and test without proprietary or extracted third-party files. It must neither download those inputs automatically nor redistribute them.
+
+The project owner selected MIT for original project code and documentation. Preserve the root `LICENSE` in applicable releases together with credits and required third-party notices. This decision does not license game content or relicense upstream material; no third-party license is inherited by assumption.
+
+Maintain an English `CHANGELOG.md` in Keep a Changelog style. Record notable work under `Unreleased` until an actual release exists; never present the draft foundation or planned gameplay as a released mod.
 
 ## 11. Foundation acceptance
 
@@ -198,6 +209,8 @@ The foundation must compile and test without proprietary or extracted third-part
 10. Documentation clearly identifies the foundation as non-playable and names remaining integration work.
 
 ## 12. Builder decisions and next gate
+
+The user requested that the initial `main` contain only the documentation template, with no mod code. That subset consists of project documentation, contributor instructions, MIT License, credits, third-party notices, changelog, research, and this draft. It does not approve or implement the C# solution, native OpenCode configuration, CI, or runtime integrations described above. Create the implementation feature branch later, not during this template delivery.
 
 The builder may choose detailed class names, test framework, compatible package versions, and script internals, provided these boundaries and acceptance criteria hold. Record consequential choices in short ADRs.
 
