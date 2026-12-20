@@ -3,8 +3,9 @@
 ## Current stage
 
 - This is the independent FFT Story Recruits repository.
-- The user requested a documentation-only initial template on `main`, with no mod code. Create an implementation feature branch only in the subsequent implementation stage, not during template setup.
-- The repository-foundation design is a draft. Do not scaffold the C# projects or OpenCode configuration until that design is approved.
+- The user approved a code-free initial template on `main`: architecture READMEs and native declarative OpenCode configuration, but no mod implementation.
+- The full repository-foundation implementation design remains a draft. Do not generate C# files/projects, source scripts, hooks, dependencies, or a build workflow during template setup.
+- Create an implementation feature branch only in the subsequent stage after the relevant design is approved, not during this template task.
 - Distinguish requirements, research findings, prototype behavior, and in-game verification. Never describe a placeholder as a working feature.
 
 ## Boundaries

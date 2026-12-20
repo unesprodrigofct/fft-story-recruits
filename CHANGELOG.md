@@ -10,7 +10,9 @@ There are no published mod releases yet. The current repository is documentation
 ### Added
 
 - Independent FFT Story Recruits repository for the Delita, Milleuda, and Ovelia recruitment project.
-- Documentation-only initial template on `main`; implementation and its future feature branch are intentionally deferred.
+- Code-free initial template on `main`; implementation and its future feature branch are intentionally deferred.
+- Responsibility READMEs preserving Core, Application, character-plugin, adapter, host, test, data, packaging, and script boundaries without generating source/project files.
+- Architecture guide and ADR documenting inward dependencies and object-oriented design direction; dependency enforcement remains future work.
 - Project overview and explicit separation from the Legendary Jobs technical reference.
 - Draft object-oriented C# foundation design with a hexagonal core, application layer, explicit plugins, adapters, and a Reloaded-II host.
 - Proposed native OpenCode V2 workflow, testing strategy, and CI requirements; these remain unimplemented and subject to design approval.

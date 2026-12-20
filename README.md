@@ -8,7 +8,7 @@ An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project foc
 
 ## Repository workflow
 
-The initial `main` branch is a documentation-only project template: overview, contributor instructions, license, credits, third-party notices, changelog, research, and a draft design.
+The initial `main` branch is a code-free project template: documented architecture folders, overview, contributor instructions, license, credits, third-party notices, changelog, research, and design documents.
 
 No C# files, projects, runtime hooks, or gameplay implementation belong to this initial template. Create a feature branch for implementation later, after the relevant design is approved. No feature branch has been created yet.
 
@@ -22,10 +22,12 @@ No C# files, projects, runtime hooks, or gameplay implementation belong to this 
 
 Event triggers, character identities, roster persistence, and game integration remain to be verified. These are requirements, not implemented features.
 
-## Proposed engineering foundation
+## Architecture template
 
 C# with object-oriented design and a modular hexagonal architecture: a game-independent core, application use cases, explicit plugin contracts, external adapters, and one Reloaded-II host/package.
 
+- [Architecture and reserved directories](docs/architecture.md).
+- [Code-free template scope](docs/superpowers/specs/2026-12-19-code-free-template-design.md).
 - [Repository and architecture design](docs/superpowers/specs/2026-12-19-repository-foundation-design.md) — draft awaiting approval.
 - [WotL Restoration research](docs/research/wotl-restoration.md).
 - [Credits and reuse status](CREDITS.md).

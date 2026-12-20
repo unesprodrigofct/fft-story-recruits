@@ -210,7 +210,7 @@ Maintain an English `CHANGELOG.md` in Keep a Changelog style. Record notable wor
 
 ## 12. Builder decisions and next gate
 
-The user requested that the initial `main` contain only the documentation template, with no mod code. That subset consists of project documentation, contributor instructions, MIT License, credits, third-party notices, changelog, research, and this draft. It does not approve or implement the C# solution, native OpenCode configuration, CI, or runtime integrations described above. Create the implementation feature branch later, not during this template delivery.
+The user approved an expanded code-free template on `main`: documented architecture directories, native declarative OpenCode configuration, contributor instructions, MIT License, credits, third-party notices, changelog, research, and design documents. The approved subset is defined in [the code-free template design](2026-12-19-code-free-template-design.md). It does not approve or implement the C# solution, CI, or runtime integrations described above. Create the implementation feature branch later, not during this template delivery.
 
 The builder may choose detailed class names, test framework, compatible package versions, and script internals, provided these boundaries and acceptance criteria hold. Record consequential choices in short ADRs.
 
