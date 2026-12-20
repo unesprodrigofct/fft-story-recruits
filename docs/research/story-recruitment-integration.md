@@ -191,6 +191,95 @@ The game build and loader versions are still unknown, so this discovery cannot m
 - Sources that returned HTTP 403 were used only via visible search-indexed excerpts and are identified as such above.
 - No prototypes, in-game tests, runtime integration checks, or product-code tests were run. Every support statement is therefore either a documented tool capability or an unresolved question—not a verified working mod feature.
 
+## Ovelia exclusive skills: target mapping gate
+
+**Blocked for ability authoring.** Published sources establish the reference spell
+IDs and a framework path for new ability/action pairs. They do not establish
+effective base CT, a personal attachment to recruited Ovelia, or three verified
+allocations on the Enhanced target. The recorded baseline is Steam Build ID
+`24304444`, loader-reported game version `1.00`, FFTIVC Mod Loader `1.7.5`, and
+Mod Studio Framework `2.0.7`. No vanilla executable, NXD, or allocation state
+from that build was inspected for this gate.
+
+### Source spells and the native Princess command
+
+The loader `1.7.5` [AbilityData](https://github.com/Nenkai/fftivc.utility.modloader/blob/c74047dc1b36bfe1bf6a466cf3645f1fe9815425/fftivc.utility.modloader/TableData/AbilityData.xml)
+and [JobCommandData](https://github.com/Nenkai/fftivc.utility.modloader/blob/c74047dc1b36bfe1bf6a466cf3645f1fe9815425/fftivc.utility.modloader/TableData/JobCommandData.xml)
+agree with the action keys in Mod Studio `0.13.1`'s
+[AbilityActionDefaults](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/data/AbilityActionDefaults.txt).
+That file explains that its defaults are derived from War of the Lions and that
+Enhanced overrides some values. Use this evidence to identify the records to
+inspect, not to select variant timing.
+
+| Source | Ability ID | Reference action key | Reference default CT | Effective target CT |
+| --- | ---: | ---: | ---: | --- |
+| Holy | 15 | 15 | 6 | Unverified |
+| Curaga | 3 | 3 | 7 | Unverified |
+| Arise | 6 | 6 | 10 | Unverified |
+
+Loader [JobData](https://github.com/Nenkai/fftivc.utility.modloader/blob/c74047dc1b36bfe1bf6a466cf3645f1fe9815425/fftivc.utility.modloader/TableData/JobData.xml)
+maps Princess job `12` to Holy Magicks command `36`, whose existing action slots
+contain Aegis `212` and Dispelna `167`. Princess is the only job pointing to
+command `36` in the published XML; two other commands named Holy Magicks have
+different IDs (`49`, `76`). Generic White Mage job `79` points to White Magicks
+command `10`, which includes all three source spells. The Princess-to-command
+link is a job-level reference, not evidence that an Ovelia-only grant attaches
+to her unit at recruitment, persists across job changes, or cannot be used by
+another unit. That attachment and preservation of her existing skills remain
+unverified.
+
+### Data formats, allocation, and CT
+
+- The [loader guide](https://nenkai.github.io/ffxvi-modding/modding/creating_mods_fft/#hardcoded-table-editing)
+  documents XML edits under `FFTIVC/tables/enhanced`; `AbilityData.xml` addresses
+  the 512 hardcoded common records, and `JobCommandData.xml` addresses command
+  slots. [AbilityActionData.xml](https://github.com/Nenkai/fftivc.utility.modloader/blob/c74047dc1b36bfe1bf6a466cf3645f1fe9815425/fftivc.utility.modloader/TableData/AbilityActionData.xml)
+  is a placeholder. The separate, single-keyed
+  [OverrideAbilityActionData NEX layout](https://github.com/Nenkai/fftivc-nex-layouts/blob/d4a60952531d82bfd8a4fbb76b1f9b363f721dc1/OverrideAbilityActionData.layout)
+  uses a signed short for CT (charge time): a negative value inherits; a
+  nonnegative value is applied as a byte to the keyed action, with zero
+  specifying no charge delay. The key is not a unit or character condition.
+- Mod Studio `0.13.1` identifies its shipped Framework as
+  [2.0.7](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/ModStudioEventSetup/ModConfig.json).
+  Its [ability manifest parser](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/ModStudioEventSetup/AbilityFile.cs)
+  accepts `ModStudioAbilities/<ability>/ability.json`, format `Mod Studio ability`
+  version `1`, with an internal `Name`, a vanilla `Like` reference, eight common
+  `Record` bytes, fourteen `Action` bytes, and `Words.Name`/`Words.Description`.
+  The action's CT is byte index `12` (zero-based), with no negative inheritance
+  sentinel. `Like` supplies inherited behavior such as effect presentation;
+  it is not the new action's identity. The framework has distinct storage for
+  the common record and the action record under the same allocated number.
+- The framework's [allocator](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/ModStudioEventSetup/AbilityFile.cs#L265)
+  reserves `512–548` and allocates `549–1023` by mod ID and internal ability name.
+  Its [record table](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/ModStudioEventSetup/AbilityRecords.cs)
+  preserves the original 512 records, and its
+  [action table](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/ModStudioEventSetup/AbilityRoom.cs)
+  writes a separate action record for each allocated ability. The range is
+  evidence of capacity by design; no three IDs have been selected or proven
+  free on the target. The loader XML's populated ID range also does not identify
+  unused records.
+- The documented [skillset binding](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/ModStudioEventSetup/AbilityPlan.cs)
+  resolves named actions in the mod's own framework job skillsets via a
+  skillset-slot lookup. Writing a placeholder or `Like` ID into the native
+  Princess command XML does not establish that binding. The read-only Legendary
+  Jobs example illustrates the custom-job manifest route; it does not show how
+  to attach those actions to the existing Princess command or the recruited
+  Ovelia unit.
+
+### Validation and remaining evidence
+
+Read-only checks parsed the versioned loader XML, cross-checked the three spell
+keys and both job-to-command links, and validated the reference CT rows and a
+read-only example manifest's shape. They passed for the published inputs.
+Mod Studio's documented [developer checker](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/Checks/AbilityChecks.cs#L1-L20)
+(`dotnet Checks.dll --abilities <request.json> <report.json>`) is not shipped
+and requires the target Enhanced executable. Neither checker binary nor a
+build-qualified vanilla fixture was available in this worktree, so the target
+check was not run. To clear the gate, verify the target's action records and NEX
+overrides for effective CT, prove three distinct framework allocations against
+the target base and allocation state, and verify a personal assignment to
+recruited Ovelia that preserves her skills. No gameplay validation was performed.
+
 ## Permissions and handling
 
 - No game/mod files, dialogue, assets, binaries, saves, or extracted data were added to this report.
