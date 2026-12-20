@@ -1,0 +1,30 @@
+# Contributor Instructions
+
+## Current stage
+
+- This is the independent FFT Story Recruits repository.
+- The repository-foundation design is a draft. Do not scaffold the C# projects or OpenCode configuration until that design is approved.
+- Distinguish requirements, research findings, prototype behavior, and in-game verification. Never describe a placeholder as a working feature.
+
+## Boundaries
+
+- Use `https://github.com/unesprodrigofct/fft-job-expansion` only as technical reference. Do not edit, reset, or otherwise modify that repository or sibling projects.
+- Do not copy game files or WotL Restoration content into this repository. Direct third-party reuse is pending applicable permission; maintain `CREDITS.md` and provenance.
+- Never commit tokens, credentials, private saves, memory dumps, extracted mods, or local installation paths.
+- Use English for code, identifiers, game content, and repository documentation. Match the user's language in conversation.
+
+## Engineering direction
+
+- Follow the approved design when available: domain/core inward, application use cases around it, plugins declaring features, adapters at external boundaries, and a host as composition root.
+- Keep game memory layouts, native hooks, Reloaded-II types, NXD/XML formats, and filesystem operations out of the core.
+- Prefer small objects with explicit responsibilities, constructor injection, typed results, and focused interfaces. Avoid global service locators and speculative plugin infrastructure.
+- Register plugins explicitly; do not introduce dynamic assembly loading without an approved requirement.
+
+## Workflow
+
+- Read the relevant design and research before changing behavior.
+- Keep unverified game mappings explicit rather than inventing IDs or offsets.
+- Test new behavior first. Verify build, tests, architecture boundaries, and configuration before claiming success.
+- Record commands actually run and their results. Keep unit-test success separate from in-game validation.
+- Build and package into local artifacts; do not automatically deploy into the game.
+- Ask before publishing, changing remote visibility, touching the installed game, or performing destructive Git operations.

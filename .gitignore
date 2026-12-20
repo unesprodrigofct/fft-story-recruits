@@ -1,0 +1,41 @@
+# .NET and generated artifacts
+**/bin/
+**/obj/
+artifacts/
+dist/
+coverage/
+TestResults/
+*.trx
+*.binlog
+
+# Developer-specific files
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db
+.worktrees/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.jsonc
+NuGet.Config.local
+
+# Research inputs must remain outside the repository
+/references/
+/extraction/
+/vendor/
+*.sqlite
+*.sqlite-*
+*.db
+*.7z
+*.zip
+*.rar
+*.iso
+*.pac
+*.dmp
