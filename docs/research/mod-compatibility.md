@@ -29,8 +29,8 @@ ability-ID collision while preserving both meanings of an ID.
 
 | Target | Local evidence | Current conclusion |
 | --- | --- | --- |
-| Harder Story Battles `0.5.0` | Installed package metadata and command XML; supplied ZIP inspected independently with Python `zipfile`; official loader docs describe hardcoded-table property merging. | Static composition appears possible if Ovelia's command-36 patch is applied after Harder Story Battles. Same ability slots overlap, so load-order behavior needs verification; no combined gameplay claim. |
-| FFT Level Scaling | Separate read-only audit of the installed package requested. | Pending; no compatibility claim. |
+| Harder Story Battles `0.5.0` | Installed package metadata and command XML; official loader docs describe hardcoded-table property merging. Generated Ovelia row 36 was re-opened and is sparse. | Static composition appears possible if Ovelia loads after HSB: HSB's command 36 zeros slots 3–16 and Ovelia writes 359–361 to 3–5. Ovelia emits no RSM values, so it does not overwrite HSB's RSM slots. Runtime merge/order and gameplay remain unverified. |
+| FFT Level Scaling `2.0.0` | Installed inventory has no FFTIVC table XML or NXD payloads. The public description and prior static IL audit identify a battle-unit level-floor hook. | No direct file/table overlap found. The hook may affect units in custom/new battles; effects on these recruits/battles and gameplay remain unverified. |
 | WotL Restoration `3.1.0` | Native Piracy command `225` references IDs `359–361`; job `162` is Balthier and selects command `225`. Mod Studio IDs `549–1023` cannot be represented by the reviewed native command encoding (maximum `511`), and the reviewed planner does not target native Princess. | **Not compatible in the current prototype**: it replaces the three IDs used by Piracy/Balthier. Combined WotL gameplay has not been run. |
 
 ### Harder Story Battles
@@ -49,17 +49,26 @@ that new recruitment battles receive the intended enemy scaling/equipment.
 The [official FFTIVC mod-loader guide](https://nenkai.github.io/ffxvi-modding/modding/creating_mods_fft/)
 says hardcoded table edits track actual property changes so multiple mods can
 edit one table. The local Ovelia `JobCommandData.xml` patch is sparse: it sets
-only ability slots 3–5 and extension flags. Harder Story Battles sets command
-36 slots 1–16 and all six RSM entries. Thus a static merge with Harder Story
-Battles first and Ovelia second should retain Harder's original abilities and
-RSM values while Ovelia fills slots 3–5; applying Harder Story Battles after
-Ovelia would write zeroes to those slots and clear them. The shared
-`ExtendAbilityIdFlagBits` field also needs the Ovelia value for IDs 359–361.
+only ability slots 3–5 and extension flags. Its generated row was independently
+reopened and contains no `ReactionSupportMovementId*` fields. Harder Story
+Battles sets command 36 slots 1–16 and all six RSM entries. Thus a static merge
+with Harder Story Battles first and Ovelia second should retain Harder's
+original abilities and RSM values while Ovelia fills slots 3–5; applying
+Harder Story Battles after Ovelia would write zeroes to those slots and clear
+them. The shared `ExtendAbilityIdFlagBits` field also needs the Ovelia value
+for IDs 359–361.
 
 This is a data-level load-order prediction from the documented merge model,
 not a verified in-game result or proof of how every installed loader version
 resolves conflicting writes. Do not claim unconditional coexistence until the
 exact loader version's ordering and the combined game behavior are tested.
+
+FFT Level Scaling `2.0.0` contains no FFTIVC table/NXD payload in its installed
+package inventory. Its public description and prior static IL audit identify
+an event-start hook that raises eligible lower-level battle units to the
+player-level value. This creates no direct ability-table file collision, but
+it may affect new story guests or enemies. Whether the hook alters the intended
+level, stats, or balance of these specific character events is not established.
 
 ## Required test sequence
 

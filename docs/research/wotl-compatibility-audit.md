@@ -5,7 +5,7 @@ executed, installed, or copied into this repository.
 
 ## Scope and sources
 
-- Installed package: `C:\Reloaded-II\Mods\WotLCharacters`.
+- Installed package: `WotLCharacters` package root (absolute installation paths intentionally omitted).
 - `ModConfig.json`: `ModId` `WotLCharacters`, name **WotL Restoration**,
   author **Dana Crysalis**, version **3.1.0**. Its description explicitly
   lists the Falls Delita/Ovelia sequence, the Wiegraf/Milleuda sequence,
@@ -83,15 +83,15 @@ Difficulty Enhanced is outside the requested target set.
 
 ## Worktree and PR isolation
 
-At audit time, `git worktree list --porcelain` showed:
+At audit time, `git worktree list --porcelain` showed these branches:
 
-| Worktree | Branch | State |
-| --- | --- | --- |
-| `C:\Users\rsilv\OneDrive\Desktop\dev\fft-mods\fft-story-recruits` | `docs/ovelia-guest-feasibility-research` | clean |
-| `C:\Users\rsilv\.local\share\opencode\worktree\4abb42\design-ovelia-ability-ct` | `feature/ovelia-exclusive-skills` | many modified and untracked files spanning Ovelia, Delita, Milleuda/Wiegraf, and compatibility |
-| `C:\Users\rsilv\.local\share\opencode\worktree\4abb42\wiegraf-research-fix` | `docs/wiegraf-research-fix` | two modified research/spec files |
+| Branch | State at audit time |
+| --- | --- |
+| `docs/ovelia-guest-feasibility-research` | clean |
+| `feature/ovelia-exclusive-skills` | mixed uncommitted character/compatibility work |
+| `docs/wiegraf-research-fix` | modified research/spec files |
 
-No branch or worktree was created, moved, or removed. Do not split the
+No branch or worktree was created, moved, or removed by this audit. Do not split the
 uncommitted primary worktree by switching branches, resetting, or cherry-picking
 from its dirty state. Safe sequence: preserve the current worktree unchanged;
 first have its owner identify/commit or otherwise explicitly isolate each
