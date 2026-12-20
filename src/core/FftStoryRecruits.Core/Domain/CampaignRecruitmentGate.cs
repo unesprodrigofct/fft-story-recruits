@@ -10,12 +10,12 @@ public sealed class CampaignRecruitmentGate
 
         return character switch
         {
-            StoryCharacter.Delita => story.ChapterOneComplete
-                ? CampaignRecruitmentAvailability.Available
+            StoryCharacter.Delita => story.ChapterTwoStarted
+                ? CampaignRecruitmentAvailability.SideQuestAvailable
                 : CampaignRecruitmentAvailability.StoryProgressNotReached,
             StoryCharacter.Milleuda => EvaluateMilleuda(story),
             StoryCharacter.Wiegraf => story.BeliasDefeated
-                ? CampaignRecruitmentAvailability.Available
+                ? CampaignRecruitmentAvailability.SideQuestAvailable
                 : CampaignRecruitmentAvailability.StoryProgressNotReached,
             StoryCharacter.Ovelia => CampaignRecruitmentAvailability.RosterPrerequisiteRequired,
             _ => CampaignRecruitmentAvailability.UnknownCharacter

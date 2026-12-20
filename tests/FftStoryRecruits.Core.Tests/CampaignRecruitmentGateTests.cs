@@ -8,7 +8,7 @@ public sealed class CampaignRecruitmentGateTests
     private readonly CampaignRecruitmentGate _gate = new();
 
     [Fact]
-    public void DelitaIsUnavailableUntilChapterOneIsComplete()
+    public void DelitaSideQuestIsUnavailableUntilChapterTwoStarts()
     {
         var result = _gate.Evaluate(StoryCharacter.Delita, new CampaignStoryState());
 
@@ -16,13 +16,13 @@ public sealed class CampaignRecruitmentGateTests
     }
 
     [Fact]
-    public void DelitaBecomesAvailableAfterChapterOne()
+    public void DelitaSideQuestBecomesAvailableAtChapterTwoStart()
     {
         var result = _gate.Evaluate(
             StoryCharacter.Delita,
-            new CampaignStoryState(ChapterOneComplete: true));
+            new CampaignStoryState(ChapterTwoStarted: true));
 
-        Assert.Equal(CampaignRecruitmentAvailability.Available, result);
+        Assert.Equal(CampaignRecruitmentAvailability.SideQuestAvailable, result);
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public sealed class CampaignRecruitmentGateTests
     {
         var result = _gate.Evaluate(
             StoryCharacter.Milleuda,
-            new CampaignStoryState(ChapterOneComplete: true));
+            new CampaignStoryState());
 
         Assert.Equal(CampaignRecruitmentAvailability.StoryProgressNotReached, result);
     }
@@ -66,13 +66,13 @@ public sealed class CampaignRecruitmentGateTests
     }
 
     [Fact]
-    public void WiegrafBecomesAvailableAfterBeliasIsDefeated()
+    public void WiegrafSideQuestBecomesAvailableAfterBeliasIsDefeated()
     {
         var result = _gate.Evaluate(
             StoryCharacter.Wiegraf,
             new CampaignStoryState(BeliasDefeated: true));
 
-        Assert.Equal(CampaignRecruitmentAvailability.Available, result);
+        Assert.Equal(CampaignRecruitmentAvailability.SideQuestAvailable, result);
     }
 
     [Fact]
