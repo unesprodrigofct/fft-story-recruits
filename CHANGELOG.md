@@ -31,5 +31,6 @@ There are no published mod releases yet. The repository includes an experimental
 ### Changed
 
 - Documented the current Ovelia compatibility limits: WotL/Piracy conflict; FFT Level Scaling and Harder Story Battles remain unverified; Difficulty Enhanced is out of scope.
+- Added the documented Harder Story Battles command-36 merge/load-order analysis; combined gameplay remains unverified.
 
 [Unreleased]: https://github.com/unesprodrigofct/fft-story-recruits/commits/main

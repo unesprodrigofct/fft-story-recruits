@@ -29,7 +29,7 @@ ability-ID collision while preserving both meanings of an ID.
 
 | Target | Local evidence | Current conclusion |
 | --- | --- | --- |
-| Harder Story Battles `0.5.0` | Installed package metadata and command XML; supplied ZIP inspected independently with Python `zipfile`. | There is a concrete command-36 overlap; composition must be tested. |
+| Harder Story Battles `0.5.0` | Installed package metadata and command XML; supplied ZIP inspected independently with Python `zipfile`; official loader docs describe hardcoded-table property merging. | Static composition appears possible if Ovelia's command-36 patch is applied after Harder Story Battles. Same ability slots overlap, so load-order behavior needs verification; no combined gameplay claim. |
 | FFT Level Scaling | Separate read-only audit of the installed package requested. | Pending; no compatibility claim. |
 | WotL Restoration `3.1.0` | Native Piracy command `225` references IDs `359–361`; job `162` is Balthier and selects command `225`. Mod Studio IDs `549–1023` cannot be represented by the reviewed native command encoding (maximum `511`), and the reviewed planner does not target native Princess. | **Not compatible in the current prototype**: it replaces the three IDs used by Piracy/Balthier. Combined WotL gameplay has not been run. |
 
@@ -46,14 +46,20 @@ Its package also supplies `overrideentrydata.nxd` and `ItemData.xml`, which
 our current skill prototype does not supply. This non-overlap does not prove
 that new recruitment battles receive the intended enemy scaling/equipment.
 
-Do not treat both mods using the command XML path as automatic whole-file
-incompatibility: the loader's table edits are field based. Conversely, do not
-assume load order alone preserves every field. The supplied loader model
-`data/loader_models/JobCommand.cs` exposes shared extension-flag properties
-and per-ID setters. Our vanilla RSM flag initialization and Harder's empty
-second RSM entry need an explicit merged-row check. A proposed compatible
-composition must retain Harder's intended RSM entries, preserve Princess's
-original abilities, and add all three variants with correctly encoded IDs.
+The [official FFTIVC mod-loader guide](https://nenkai.github.io/ffxvi-modding/modding/creating_mods_fft/)
+says hardcoded table edits track actual property changes so multiple mods can
+edit one table. The local Ovelia `JobCommandData.xml` patch is sparse: it sets
+only ability slots 3–5 and extension flags. Harder Story Battles sets command
+36 slots 1–16 and all six RSM entries. Thus a static merge with Harder Story
+Battles first and Ovelia second should retain Harder's original abilities and
+RSM values while Ovelia fills slots 3–5; applying Harder Story Battles after
+Ovelia would write zeroes to those slots and clear them. The shared
+`ExtendAbilityIdFlagBits` field also needs the Ovelia value for IDs 359–361.
+
+This is a data-level load-order prediction from the documented merge model,
+not a verified in-game result or proof of how every installed loader version
+resolves conflicting writes. Do not claim unconditional coexistence until the
+exact loader version's ordering and the combined game behavior are tested.
 
 ## Required test sequence
 
