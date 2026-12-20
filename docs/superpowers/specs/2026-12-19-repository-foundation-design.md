@@ -85,6 +85,7 @@ fft-story-recruits/
       Delita/
       Milleuda/
       Ovelia/
+      Wiegraf/
     adapters/
       FftStoryRecruits.Adapters.ModStudio/
       FftStoryRecruits.Adapters.Reloaded/
@@ -121,7 +122,7 @@ Constructor injection makes dependencies explicit. Prefer composition and focuse
 
 Module identification and registry behavior must be real and tested: stable unique IDs, duplicate-ID rejection, deterministic registration, and no automatic enablement of unimplemented capabilities. Missing game integration must yield an explicit unsupported/not-ready result, never a success placeholder.
 
-The three requested character modules may share one plugin assembly. Separate classes/namespaces preserve their ownership without creating one loader package per character.
+The four requested character modules may share one plugin assembly. Separate classes/namespaces preserve their ownership without creating one loader package per character. This is a proposed structure only; it does not create or approve Wiegraf implementation work.
 
 ## 6. Integration boundaries and runtime
 
@@ -131,7 +132,11 @@ The host is a loader-facing composition shell, not an assertion that gameplay wo
 
 Technical reference currently targets `net8.0-windows7.0` with `Reloaded.Mod.Interfaces` 2.4.0. This is evidence for a candidate compatibility baseline, not proof that another target can be chosen freely.
 
-Local research found SDK 11.0.100 and .NET 9/11 runtimes; a .NET 8 runtime was not listed. The implementation plan must establish the host's actual target/runtime and pin compatible tooling before generating projects. If .NET 8 is retained, provision the matching test runtime explicitly; do not silently rely on major-version roll-forward or retarget the mod just to match the installed SDK.
+Local research on 2026-12-19 observed SDK 11.0.100 and .NET 9.0.8/11.0.0 runtimes; a .NET 8 runtime was not listed. The game build and FFTIVC loader version for the target installation remain unverified.
+
+The story-recruitment research report records Mod Studio 0.13.1 and Event Instruction Upgrade as candidate event/battle mechanisms only. Their feature documentation does not prove the exact campaign triggers, guest-to-roster behavior, or target-build compatibility. Event Instruction Upgrade documents .NET 9 tooling and optional Python conversion/build tools; neither it nor Mod Studio is adopted as a dependency, and no Python tooling is added to this C# project. Keep the C# target, SDK, loader/runtime dependencies, and event integration mechanism unselected until the target game/loader build and the relevant behavior are verified.
+
+The implementation plan must establish the host's actual target/runtime and pin compatible tooling before generating projects. If .NET 8 is retained, provision the matching test runtime explicitly; do not silently rely on major-version roll-forward or retarget the mod just to match the installed SDK.
 
 ## 7. OpenCode and AI operability
 
@@ -176,8 +181,8 @@ These requirements inform module boundaries but are outside the foundation's imp
 - Milleuda joins in Chapter 2 after Balias Swale and before Golgollada Gallows. Her survival, Wiegraf interactions, black recolor, Death Knight progression, and HP/MP absorption need their own gameplay design and validation.
 - Ovelia joins after a Delita-only optional escort battle, intended after Lionel. She remains CPU-controlled during it; Ramza and the normal squad are absent.
 - WotL Restoration's Falls sequence maps to events 513-515 and `scenario9512.en.pzd`. Individual event roles and a safe post-Lionel trigger are not yet verified.
-- Ovelia's independent copied skills are Royal Grace, Sacred Rebirth, and Crown's Judgment. Faster casting is required; the previously suggested half-time factor is a proposal, not a verified numeric CTR setting.
-- Existing CPU-guest roles must not create duplicates or lose learned abilities/equipment. The identity/persistence strategy remains future integration work.
+- Ovelia retains her existing skills and is intended to gain three separate, faster-casting variants: Royal Radiance (Holy), Crown's Grace (Curaga), and Regal Rebirth (Arise/full-HP revival). The original White Mage skills remain unchanged; exact cast times and technical feasibility are unverified.
+- For any character already in the roster, a story guest appearance must not create a duplicate entry or overwrite/reset the existing roster member. The character may still appear in the event battle; the identity/persistence strategy remains future integration work.
 
 Do not settle these open gameplay questions by hardcoding guessed IDs during scaffolding.
 
