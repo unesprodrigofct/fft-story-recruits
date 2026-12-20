@@ -16,6 +16,7 @@ There are no published mod releases yet. The current repository is a code-free t
 - Project overview and explicit separation from the Legendary Jobs technical reference.
 - Draft object-oriented C# foundation design with a hexagonal core, application layer, explicit plugins, adapters, and a Reloaded-II host.
 - Native OpenCode V2 configuration with a read-only technical reference, conservative permissions, two read-only agents, and four prompt-only commands.
+- Explicit edit-deny coverage for the cached `fft-job-expansion@main` reference path.
 - Contributor workflow and portable EditorConfig defaults.
 - Proposed implementation testing strategy and CI requirements; these remain unimplemented and subject to future design approval.
 - AI contributor guidance in `AGENTS.md`.

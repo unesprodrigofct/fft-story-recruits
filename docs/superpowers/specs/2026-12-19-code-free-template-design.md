@@ -62,3 +62,5 @@ The host framework/SDK decision and implementation tests remain future feature w
 6. Use OpenCode v2.4.3's documented `debug config` and `debug agents` commands to verify discovery without printing resolved secrets; report any live-validation limit.
 7. Credits, third-party notices, and `CHANGELOG.md` remain accurate and unreleased.
 8. Commit/push only after user authorization; preserve the private remote and leave feature-branch creation for later.
+
+The root edit-deny rule must match the actual cached reference directory suffix `fft-job-expansion@main`; validate against a representative canonical path, not only the repository slug.

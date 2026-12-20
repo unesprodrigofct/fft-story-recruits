@@ -56,12 +56,12 @@
 - Consumes: `docs/architecture.md`, the existing reference identity, and official V2 field definitions.
 - Produces: native agent IDs `architecture-reviewer` and `fft-researcher`; slash commands `project-check`, `architecture-review`, `research-event`, `session-handoff`.
 
-- [ ] **Step 1:** Confirm root config and custom agent/command files are absent before adding them.
-- [ ] **Step 2:** Create parseable JSON-compatible `opencode.jsonc` with documented `$schema`, `instructions`, `references`, `permissions`, and `watcher` fields. Leave models/providers/plugins/MCP settings absent.
-- [ ] **Step 3:** Give both agents a deny-all base and allow only read/discovery/research actions, with external-directory access requiring approval. Shell, edits, and child delegation stay denied.
-- [ ] **Step 4:** Add prompt-only commands. `project-check` must inspect a template, not run a nonexistent solution; `architecture-review` and `research-event` use the corresponding read-only agents; `session-handoff` records evidence and pending work.
-- [ ] **Step 5:** Validate config/frontmatter field names and command-agent references against the consulted V2 docs. Assert no automatic shell blocks or credentials/model settings.
-- [ ] **Step 6:** Capture `opencode debug config` and `opencode debug agents` output without printing it wholesale. Report only whether the project source and both custom agent IDs were discovered. No model calls or global changes.
+- [x] **Step 1:** Confirm root config and custom agent/command files are absent before adding them.
+- [x] **Step 2:** Create parseable JSON-compatible `opencode.jsonc` with documented `$schema`, `instructions`, `references`, `permissions`, and `watcher` fields. Leave models/providers/plugins/MCP settings absent.
+- [x] **Step 3:** Give both agents a deny-all base and allow only read/discovery/research actions, with external-directory access requiring approval. Shell, edits, and child delegation stay denied.
+- [x] **Step 4:** Add prompt-only commands. `project-check` must inspect a template, not run a nonexistent solution; `architecture-review` and `research-event` use the corresponding read-only agents; `session-handoff` records evidence and pending work.
+- [x] **Step 5:** Validate config/frontmatter field names and command-agent references against the consulted V2 docs. Assert no automatic shell blocks or credentials/model settings.
+- [x] **Step 6:** Capture `opencode debug config` and `opencode debug agents` output without printing it wholesale. Report only whether the project source and both custom agent IDs were discovered. No model calls or global changes.
 
 ### Task 3: Review, verify, and deliver only the template
 
@@ -73,10 +73,12 @@
 - Consumes: the code-free template and configuration from Tasks 1-2.
 - Produces: validated template on `main`, or explicit unresolved findings and no success claim.
 
-- [ ] **Step 1:** Run `git diff --check`; check all local Markdown links and required files; verify the canonical MIT body is unchanged; scan tracked/untracked intended files for prohibited source/binary types and credentials.
-- [ ] **Step 2:** Request a fresh read-only review focused on the five Review Focus cases. Resolve actionable findings before delivery.
-- [ ] **Step 3:** Mark only verified steps complete. Report that no build/game/unit tests apply because there is no implementation, rather than claiming those tests pass.
-- [ ] **Step 4:** If authorized, stage only intended template paths, commit, and push `main`. Verify local HEAD equals remote `main`, working tree is clean, remote remains private, and no feature branch was created.
+- [x] **Step 1:** Run `git diff --check`; check all local Markdown links and required files; verify the canonical MIT body is unchanged; scan tracked/untracked intended files for prohibited source/binary types and credentials.
+- [x] **Step 2:** Request a fresh read-only review focused on the five Review Focus cases. Resolve actionable findings before delivery.
+- [x] **Step 3:** Mark only verified steps complete. Report that no build/game/unit tests apply because there is no implementation, rather than claiming those tests pass.
+- [x] **Step 4:** If authorized, stage only intended template paths, commit, and push `main`. Verify local HEAD equals remote `main`, working tree is clean, remote remains private, and no feature branch was created.
+
+Review finding fixed before synchronization: the edit-deny pattern now matches the discovered `fft-job-expansion@main` checkout path; the isolated regression assertion was observed failing before the correction and passing afterward.
 
 ## Self-review
 

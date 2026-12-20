@@ -54,7 +54,7 @@
     },
     {
       "action": "edit",
-      "resource": "*/fft-job-expansion/*",
+      "resource": "*/fft-job-expansion@main/*",
       "effect": "deny"
     }
   ],
