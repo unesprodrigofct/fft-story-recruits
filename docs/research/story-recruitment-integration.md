@@ -193,13 +193,12 @@ The game build and loader versions are still unknown, so this discovery cannot m
 
 ## Ovelia exclusive skills: target mapping gate
 
-**Blocked for ability authoring.** Published sources establish the reference spell
-IDs and a framework path for new ability/action pairs. They do not establish
-effective base CT, a personal attachment to recruited Ovelia, or three verified
-allocations on the Enhanced target. The recorded baseline is Steam Build ID
-`24304444`, loader-reported game version `1.00`, FFTIVC Mod Loader `1.7.5`, and
-Mod Studio Framework `2.0.7`. No vanilla executable, NXD, or allocation state
-from that build was inspected for this gate.
+**Blocked for ability authoring.** The framework checker found the base ability
+table and its expected readers in the Enhanced executable for Steam Build ID
+`24304444`. Effective base CT, a personal attachment to recruited Ovelia, and
+three verified allocations for the target remain open. The recorded loader
+baseline is game version `1.00`, FFTIVC Mod Loader `1.7.5`, and Mod Studio
+Framework `2.0.7`.
 
 ### Source spells and the native Princess command
 
@@ -271,14 +270,34 @@ unverified.
 Read-only checks parsed the versioned loader XML, cross-checked the three spell
 keys and both job-to-command links, and validated the reference CT rows and a
 read-only example manifest's shape. They passed for the published inputs.
-Mod Studio's documented [developer checker](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/Checks/AbilityChecks.cs#L1-L20)
-(`dotnet Checks.dll --abilities <request.json> <report.json>`) is not shipped
-and requires the target Enhanced executable. Neither checker binary nor a
-build-qualified vanilla fixture was available in this worktree, so the target
-check was not run. To clear the gate, verify the target's action records and NEX
-overrides for effective CT, prove three distinct framework allocations against
-the target base and allocation state, and verify a personal assignment to
-recruited Ovelia that preserves her skills. No gameplay validation was performed.
+
+- **Local extraction and table export.** The supplied Enhanced extraction is
+  primarily visual assets and contains no standalone NXD or allocation-state
+  file. The separate `jobs.sqlite` export corroborates the source spell
+  names/IDs and the Princess `12` → `36` and White Mage `79` → `10` links.
+  Its 512 English ability rows span `0–511`; it has no action or override
+  table, and its build provenance is unverified. The installed Enhanced NXD
+  packs have encrypted headers and were not unpacked. No target effective CT
+  was established.
+- **Target executable.** The local XML/default sources and relevant checker
+  files matched the published Mod Studio `0.13.1` files byte for byte. The
+  [developer checker](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/Checks/AbilityChecks.cs#L1-L20)
+  was built from a temporary source copy for its original .NET 8 target and
+  run via major runtime roll-forward on a byte-identical copy of the Enhanced
+  executable. `dotnet Checks.dll --abilities <request.json> <report.json>`
+  found 512 base common records of eight bytes each and all expected readers
+  for the common (21), effect (4), and animation (8) tables. It reported an
+  expanded table of 1,024 slots starting allocations at `549`. This was a
+  base-only check with no manifests or persisted allocation state; it returned
+  zero assignments. No game or reference directory was modified.
+- **Remaining gate.** Obtain a build-qualified vanilla action export,
+  including the action overrides, to establish effective CT. Verify the
+  recruited unit's assignment and preservation across job changes: the local
+  SQL and XML describe jobs and commands, while the matching Framework
+  `AbilityPlan` requires a mod-owned job/skillset binding. Once the personal
+  path is demonstrated, prove three distinct allocations with the actual
+  allocation state and confirm the original spells remain untouched. No
+  gameplay validation was performed.
 
 ## Permissions and handling
 
