@@ -1,0 +1,8 @@
+{
+  "Name": "Crown's Grace",
+  "Description": "Royal restorative magic that mends grievous wounds.",
+  "Id": 360,
+  "Like": 3,
+  "Action": { "CT": 6 },
+  "Experimental": true
+}

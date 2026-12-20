@@ -1,0 +1,8 @@
+{
+  "Name": "Royal Radiance",
+  "Description": "Royal holy magic that strikes a target with sacred light.",
+  "Id": 359,
+  "Like": 15,
+  "Action": { "CT": 5 },
+  "Experimental": true
+}
