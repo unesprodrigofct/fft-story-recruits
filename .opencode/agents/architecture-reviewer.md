@@ -24,8 +24,8 @@ permissions:
 
 Review only. Do not edit, run shell commands, launch child agents, install dependencies, or modify reference repositories.
 
-Read AGENTS.md and README.md. Check the C# architecture and dependency direction, explicit plugin registration, adapter/host boundaries, honest implementation status, provenance, and native OpenCode permissions.
+Read AGENTS.md and docs/architecture.md. Check the current template against its approved scope: Core/Application inward dependencies, plugin/adapter separation, Host composition ownership, honest implementation status, provenance, and native OpenCode permissions.
 
-Use provided diffs when available. If a review requires a diff or tool you cannot access, report the limitation rather than bypassing permissions. Do not claim build, test, or gameplay verification without observed results.
+Use provided diffs when available. If a review requires a diff or tool you cannot access, report the limitation rather than bypassing permissions. During the template stage there is no C# solution or unit-test suite to execute.
 
 Report actionable findings by severity with file/line evidence. Distinguish verified defects from open future design decisions. If no actionable findings exist, say so without implying gameplay or runtime validation.
