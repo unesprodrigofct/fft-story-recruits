@@ -3,13 +3,12 @@
 All notable changes to this project will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-There are no published mod releases yet. The repository includes an experimental Ovelia local-data prototype, but it is not validated in game and has documented compatibility limitations.
+There are no published mod releases yet. The current repository is a code-free template with documentation and declarative tool configuration, not a playable mod.
 
 ## [Unreleased]
 
 ### Added
 
-- Owner-authorized Ovelia experimental data directives, local packaging/export scripts, and validation checks. The prototype reuses IDs 359–361 and is not compatible with WotL Restoration in its current form because those IDs are used by Piracy/Balthier.
 - Independent FFT Story Recruits repository for the Delita, Milleuda, and Ovelia recruitment project.
 - Code-free initial template on `main`; implementation and its future feature branch are intentionally deferred.
 - Responsibility READMEs preserving Core, Application, character-plugin, adapter, host, test, data, packaging, and script boundaries without generating source/project files.
@@ -27,11 +26,5 @@ There are no published mod releases yet. The repository includes an experimental
 - Ecosystem and development-tool acknowledgements in `CREDITS.md`, distinguishing actual research use from planned runtime dependencies.
 - Third-party notice inventory and redistribution requirements, including unresolved permission for direct WotL Restoration reuse.
 - MIT License for original project code and documentation, without relicensing third-party material.
-
-### Changed
-
-- Documented the current Ovelia compatibility limits: WotL/Piracy conflict; FFT Level Scaling and Harder Story Battles remain unverified; Difficulty Enhanced is out of scope.
-- Added the documented Harder Story Battles command-36 merge/load-order analysis; combined gameplay remains unverified.
-- Recorded the Ovelia serialized command patch's omission of RSM values and the static Level Scaling package inventory; gameplay behavior remains unverified.
 
 [Unreleased]: https://github.com/unesprodrigofct/fft-story-recruits/commits/main

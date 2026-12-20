@@ -4,13 +4,13 @@ An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project foc
 
 ## Status
 
-**Experimental local prototype.** Ovelia's three ability variants have data directives, validation scripts, and a locally generated package, but they have not been installed or validated in game. Delita and Milleuda/Wiegraf remain research and prototype plans; no playable recruitment events are implemented.
+**Code-free template.** This repository contains documented architecture folders and native OpenCode configuration, not a playable mod. No C# solution, implemented adapters/plugins, unit-test suite, or build CI exists yet.
 
 ## Repository workflow
 
-The initial `main` branch is a code-free project template. Experimental feature work is isolated on feature branches; generated game-derived package artifacts remain local and are not tracked.
+The initial `main` branch is a code-free project template: documented architecture folders, declarative OpenCode setup, overview, contributor instructions, license, credits, third-party notices, changelog, research, and design documents.
 
-There is no C# solution, runtime hook, or implemented recruitment-event integration. Keep research, data-prototype behavior, and in-game verification clearly distinguished.
+No C# files, projects, runtime hooks, or gameplay implementation belong to this initial template. Create a feature branch for implementation later, after the relevant design is approved. No feature branch has been created yet.
 
 ## Requested features
 
@@ -18,13 +18,9 @@ There is no C# solution, runtime hook, or implemented recruitment-event integrat
 - Recruit Milleuda after Balias Swale in Chapter 2, with a black recolor, Death Knight progression, HP/MP absorption, and interactions with Wiegraf.
 - Recruit Ovelia through an optional Delita-only escort battle inspired by War of the Lions.
 - Preserve CPU-controlled guest roles without duplicating recruited characters.
-- Give Ovelia independent abilities named **Royal Radiance**, **Crown's Grace**, and **Regal Rebirth**, with faster casting and no changes to White Mage.
+- Give Ovelia independent abilities named **Royal Grace**, **Sacred Rebirth**, and **Crown's Judgment**, with faster casting and no changes to White Mage.
 
-## Compatibility limitation
-
-The Ovelia prototype uses native ability IDs 359–361. Those IDs are also referenced by Piracy command 225, selected by job 162 (Balthier). As a result, this prototype can alter Piracy/Balthier abilities and is **not compatible with WotL Restoration in its current form**. The Mod Studio allocator route does not solve this for native Princess command 36: it allocates IDs 549–1023, while the native command encoding supports only IDs through 511 and the reviewed planner only targets mod-owned jobs.
-
-Compatibility with FFT Level Scaling and Harder Story Battles has not been validated in game. Harder Story Battles also edits Princess command 36, so the command fields must be composed and tested together. Difficulty Enhanced compatibility is out of scope. See [compatibility research](docs/research/mod-compatibility.md) and the [Ovelia prototype validation](docs/research/ovelia-experimental-validation.md).
+Event triggers, character identities, roster persistence, and game integration remain to be verified. These are requirements, not implemented features.
 
 ## Architecture template
 
@@ -36,7 +32,6 @@ C# with object-oriented design and a modular hexagonal architecture: a game-inde
 - [Native OpenCode configuration](opencode.jsonc).
 - [Repository and architecture design](docs/superpowers/specs/2026-12-19-repository-foundation-design.md) — draft awaiting approval.
 - [WotL Restoration research](docs/research/wotl-restoration.md).
-- [Requested mod compatibility and current limitations](docs/research/mod-compatibility.md).
 - [Credits and reuse status](CREDITS.md).
 - [Third-party notices and redistribution inventory](THIRD_PARTY_NOTICES.md).
 - [Changelog](CHANGELOG.md).
