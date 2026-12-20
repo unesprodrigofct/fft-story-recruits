@@ -9,6 +9,7 @@ There are no published mod releases yet. The current repository is a code-free t
 
 ### Added
 
+- C# recruitment eligibility rules for all four story characters, including Delita→Ovelia and Milleuda→Wiegraf gates. The rules are unit-tested but are not yet connected to game events or the roster.
 - Independent FFT Story Recruits repository for the Delita, Milleuda, and Ovelia recruitment project.
 - Code-free initial template on `main`; implementation and its future feature branch are intentionally deferred.
 - Responsibility READMEs preserving Core, Application, character-plugin, adapter, host, test, data, packaging, and script boundaries without generating source/project files.
