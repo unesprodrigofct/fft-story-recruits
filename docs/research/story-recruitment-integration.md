@@ -210,11 +210,11 @@ That file explains that its defaults are derived from War of the Lions and that
 Enhanced overrides some values. Use this evidence to identify the records to
 inspect, not to select variant timing.
 
-| Source | Ability ID | Reference action key | Reference default CT | Effective target CT |
-| --- | ---: | ---: | ---: | --- |
-| Holy | 15 | 15 | 6 | Unverified |
-| Curaga | 3 | 3 | 7 | Unverified |
-| Arise | 6 | 6 | 10 | Unverified |
+| Source | Ability ID | Action key | Reference default CT | Target NEX CT override | Effective target CT |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Holy | 15 | 15 | 6 | `-1` (inherits) | Unverified |
+| Curaga | 3 | 3 | 7 | `-1` (inherits) | Unverified |
+| Arise | 6 | 6 | 10 | `-1` (inherits) | Unverified |
 
 Loader [JobData](https://github.com/Nenkai/fftivc.utility.modloader/blob/c74047dc1b36bfe1bf6a466cf3645f1fe9815425/fftivc.utility.modloader/TableData/JobData.xml)
 maps Princess job `12` to Holy Magicks command `36`, whose existing action slots
@@ -229,6 +229,12 @@ unverified.
 
 ### Data formats, allocation, and CT
 
+- [Reloaded-II](https://reloaded-project.github.io/Reloaded-II/CreatingMods/)
+  is the packaging and mod-loader context. FFTIVC Mod Loader provides
+  the game-specific XML/NEX integration. Mod Studio Framework is a separate
+  Reloaded-II mod that interprets Mod Studio ability and job manifests.
+  Legendary Jobs illustrates one package declaring both integrations;
+  this project has not adopted its files or gameplay content.
 - The [loader guide](https://nenkai.github.io/ffxvi-modding/modding/creating_mods_fft/#hardcoded-table-editing)
   documents XML edits under `FFTIVC/tables/enhanced`; `AbilityData.xml` addresses
   the 512 hardcoded common records, and `JobCommandData.xml` addresses command
@@ -258,12 +264,15 @@ unverified.
   free on the target. The loader XML's populated ID range also does not identify
   unused records.
 - The documented [skillset binding](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/ModStudioEventSetup/AbilityPlan.cs)
-  resolves named actions in the mod's own framework job skillsets via a
-  skillset-slot lookup. Writing a placeholder or `Like` ID into the native
-  Princess command XML does not establish that binding. The read-only Legendary
-  Jobs example illustrates the custom-job manifest route; it does not show how
-  to attach those actions to the existing Princess command or the recruited
-  Ovelia unit.
+  resolves named actions by the mod ID and ability name and maps them to an
+  allocated framework job's skillset and slot.
+  [`JobFile`](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/ModStudioEventSetup/JobFile.cs)
+  accepts generic jobs `74–93` for the top-level `Like`. Its separate `Game`
+  field accepts only Dark Knight `160` and Onion Knight `161`. The normal
+  `Skillset.Like` range is `5–23` and selects an icon source, not a native
+  skillset to patch. Princess `12` and Holy Magicks `36` are outside these
+  binding paths. Writing a placeholder or vanilla `Like` ID into the native
+  command XML does not establish a framework binding or a personal grant.
 
 ### Validation and remaining evidence
 
@@ -271,14 +280,17 @@ Read-only checks parsed the versioned loader XML, cross-checked the three spell
 keys and both job-to-command links, and validated the reference CT rows and a
 read-only example manifest's shape. They passed for the published inputs.
 
-- **Local extraction and table export.** The supplied Enhanced extraction is
-  primarily visual assets and contains no standalone NXD or allocation-state
-  file. The separate `jobs.sqlite` export corroborates the source spell
-  names/IDs and the Princess `12` → `36` and White Mage `79` → `10` links.
+- **Local extraction and table exports.** The supplied Enhanced unit directory
+  contains sprite BINs. The separate `jobs.sqlite` export corroborates the
+  spell names/IDs and the Princess `12` → `36` and White Mage `79` → `10` links.
   Its 512 English ability rows span `0–511`; it has no action or override
-  table, and its build provenance is unverified. The installed Enhanced NXD
-  packs have encrypted headers and were not unpacked. No target effective CT
-  was established.
+  table, and its build provenance is unverified. A separate supplied SQLite
+  export of `nxd/overrideabilityactiondata.nxd` from the byte-matched temporary
+  copy of Enhanced `0004.pac` was queried read-only. It has 368 distinct keys
+  `0–367`. At keys `3`, `6`, and `15`, CT and all other scalar override fields
+  are `-1`, both flag arrays are empty, and the unused field is `0`. This
+  confirms the target NEX rows leave charge time inherited. The underlying
+  action bytes, and therefore effective target CT, remain unverified.
 - **Target executable.** The local XML/default sources and relevant checker
   files matched the published Mod Studio `0.13.1` files byte for byte. The
   [developer checker](https://github.com/Zodi-ark/The-Ivalice-Chronicles-Mod-Studio/blob/9bdb05f7ff8500362592446b38db5c632798e6f3/helper/Checks/AbilityChecks.cs#L1-L20)
@@ -290,9 +302,9 @@ read-only example manifest's shape. They passed for the published inputs.
   expanded table of 1,024 slots starting allocations at `549`. This was a
   base-only check with no manifests or persisted allocation state; it returned
   zero assignments. No game or reference directory was modified.
-- **Remaining gate.** Obtain a build-qualified vanilla action export,
-  including the action overrides, to establish effective CT. Verify the
-  recruited unit's assignment and preservation across job changes: the local
+- **Remaining gate.** Verify the inherited CT values in the target's base
+  action records, and verify that recruited Ovelia receives the variants and
+  retains her existing skills across job changes. The local
   SQL and XML describe jobs and commands, while the matching Framework
   `AbilityPlan` requires a mod-owned job/skillset binding. Once the personal
   path is demonstrated, prove three distinct allocations with the actual
