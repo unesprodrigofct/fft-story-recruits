@@ -3,7 +3,7 @@
 All notable changes to this project will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-There are no published mod releases yet. The current repository is documentation-only, not a playable mod.
+There are no published mod releases yet. The current repository is a code-free template with documentation and declarative tool configuration, not a playable mod.
 
 ## [Unreleased]
 
@@ -15,7 +15,9 @@ There are no published mod releases yet. The current repository is documentation
 - Architecture guide and ADR documenting inward dependencies and object-oriented design direction; dependency enforcement remains future work.
 - Project overview and explicit separation from the Legendary Jobs technical reference.
 - Draft object-oriented C# foundation design with a hexagonal core, application layer, explicit plugins, adapters, and a Reloaded-II host.
-- Proposed native OpenCode V2 workflow, testing strategy, and CI requirements; these remain unimplemented and subject to design approval.
+- Native OpenCode V2 configuration with a read-only technical reference, conservative permissions, two read-only agents, and four prompt-only commands.
+- Contributor workflow and portable EditorConfig defaults.
+- Proposed implementation testing strategy and CI requirements; these remain unimplemented and subject to future design approval.
 - AI contributor guidance in `AGENTS.md`.
 - WotL Restoration research notes identifying the Falls and chapel text-to-event associations, with unverified integration details clearly marked.
 - Ecosystem and development-tool acknowledgements in `CREDITS.md`, distinguishing actual research use from planned runtime dependencies.

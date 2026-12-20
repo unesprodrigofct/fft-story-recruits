@@ -4,6 +4,7 @@
 
 - This is the independent FFT Story Recruits repository.
 - The user approved a code-free initial template on `main`: architecture READMEs and native declarative OpenCode configuration, but no mod implementation.
+- Read `CONTRIBUTING.md` and `docs/architecture.md` for the template layout, native OpenCode commands, and verification boundaries.
 - The full repository-foundation implementation design remains a draft. Do not generate C# files/projects, source scripts, hooks, dependencies, or a build workflow during template setup.
 - Create an implementation feature branch only in the subsequent stage after the relevant design is approved, not during this template task.
 - Distinguish requirements, research findings, prototype behavior, and in-game verification. Never describe a placeholder as a working feature.

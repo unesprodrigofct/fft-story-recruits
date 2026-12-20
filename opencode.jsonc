@@ -1,0 +1,72 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "CONTRIBUTING.md",
+    "docs/architecture.md"
+  ],
+  "references": {
+    "legendary-jobs": {
+      "repository": "unesprodrigofct/fft-job-expansion",
+      "branch": "main",
+      "description": "Read-only technical context for FFTIVC modding. Do not edit the reference, copy its project identity, or add it as a build dependency."
+    }
+  },
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git ls-files *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git rev-parse *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch --show-current",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": "*/fft-job-expansion/*",
+      "effect": "deny"
+    }
+  ],
+  "watcher": {
+    "ignore": [
+      "**/bin/**",
+      "**/obj/**",
+      ".superpowers/**",
+      ".worktrees/**",
+      "artifacts/**",
+      "coverage/**",
+      "TestResults/**"
+    ]
+  }
+}

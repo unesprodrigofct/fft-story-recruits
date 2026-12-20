@@ -4,11 +4,11 @@ An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project foc
 
 ## Status
 
-**Design phase.** This repository currently contains project documentation, not a playable mod. The C# solution, adapters, plugins, OpenCode configuration, and CI described in the proposed design have not been implemented.
+**Code-free template.** This repository contains documented architecture folders and native OpenCode configuration, not a playable mod. No C# solution, implemented adapters/plugins, unit-test suite, or build CI exists yet.
 
 ## Repository workflow
 
-The initial `main` branch is a code-free project template: documented architecture folders, overview, contributor instructions, license, credits, third-party notices, changelog, research, and design documents.
+The initial `main` branch is a code-free project template: documented architecture folders, declarative OpenCode setup, overview, contributor instructions, license, credits, third-party notices, changelog, research, and design documents.
 
 No C# files, projects, runtime hooks, or gameplay implementation belong to this initial template. Create a feature branch for implementation later, after the relevant design is approved. No feature branch has been created yet.
 
@@ -28,12 +28,16 @@ C# with object-oriented design and a modular hexagonal architecture: a game-inde
 
 - [Architecture and reserved directories](docs/architecture.md).
 - [Code-free template scope](docs/superpowers/specs/2026-12-19-code-free-template-design.md).
+- [Contributing and OpenCode commands](CONTRIBUTING.md).
+- [Native OpenCode configuration](opencode.jsonc).
 - [Repository and architecture design](docs/superpowers/specs/2026-12-19-repository-foundation-design.md) — draft awaiting approval.
 - [WotL Restoration research](docs/research/wotl-restoration.md).
 - [Credits and reuse status](CREDITS.md).
 - [Third-party notices and redistribution inventory](THIRD_PARTY_NOTICES.md).
 - [Changelog](CHANGELOG.md).
 - [AI contributor instructions](AGENTS.md).
+
+OpenCode provides `/project-check`, `/architecture-review`, `/research-event`, and `/session-handoff`. Custom review/research agents are read-only; personal models/credentials and global configuration are not changed.
 
 ## References, not dependencies
 
