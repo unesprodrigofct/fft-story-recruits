@@ -31,7 +31,7 @@ ability-ID collision while preserving both meanings of an ID.
 | --- | --- | --- |
 | Harder Story Battles `0.5.0` | Installed package metadata and command XML; supplied ZIP inspected independently with Python `zipfile`. | There is a concrete command-36 overlap; composition must be tested. |
 | FFT Level Scaling | Separate read-only audit of the installed package requested. | Pending; no compatibility claim. |
-| WotL Restoration | Separate read-only audit of the installed package requested, including text/action files, Piracy/Balthier, and story events. | Pending; no compatibility claim. |
+| WotL Restoration `3.1.0` | Native Piracy command `225` references IDs `359–361`; job `162` is Balthier and selects command `225`. Mod Studio IDs `549–1023` cannot be represented by the reviewed native command encoding (maximum `511`), and the reviewed planner does not target native Princess. | **Not compatible in the current prototype**: it replaces the three IDs used by Piracy/Balthier. Combined WotL gameplay has not been run. |
 
 ### Harder Story Battles
 

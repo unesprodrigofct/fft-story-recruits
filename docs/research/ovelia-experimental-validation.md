@@ -66,13 +66,14 @@ Ruling: keep full generated/patched NXD files only in ignored local staging — 
 
 ## Remaining limitations
 
-This is **unsafe for Piracy users**, conflicts with Difficulty Enhanced, and replaces entire English Ability/OverrideAbilityActionData NXD files. Other mods touching those files/IDs may conflict regardless of load order. No compatibility claim.
+This is **unsafe for Piracy users**, conflicts with Difficulty Enhanced, and is **not compatible with WotL Restoration in its current form**: Piracy command 225 references IDs 359–361, and native job 162 selects that command for Balthier. The prototype also replaces entire English Ability/OverrideAbilityActionData NXD files. Other mods touching those files/IDs may conflict regardless of load order.
 
 The owner explicitly excluded Difficulty Enhanced compatibility from the goal
 and then named the intended targets: FFT Level Scaling, Harder Story Battles,
 and WotL Restoration. This explicit list supersedes the earlier shorthand
-"mods without class changes." These are compatibility requirements, not claims
-about the current artifact. Track actual overlap and composition tests in
+"mods without class changes." The current package does not meet the WotL target
+because of the Piracy/Balthier ID collision. Compatibility with the other two
+remains unverified. Track actual overlap and composition tests in
 [the compatibility report](mod-compatibility.md); do not add a Difficulty
 Enhanced compatibility layer or silently change other enabled mods.
 

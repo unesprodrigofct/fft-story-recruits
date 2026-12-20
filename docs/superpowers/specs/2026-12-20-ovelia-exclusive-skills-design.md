@@ -29,7 +29,7 @@ Define a safe route to give Ovelia three separate variants of White Mage spells 
 - The three variants have shorter casting times than their source skills.
 - Original Holy, Curaga, and Arise behavior and casting times remain unchanged for other users.
 - No other characters receive or use these variants as part of this feature.
-- Compatibility targets explicitly requested by the owner: FFT Level Scaling, Harder Story Battles, and WotL Restoration. Difficulty Enhanced compatibility is not required. Verify actual files, command fields, action IDs, and runtime behavior; a mod's category does not guarantee compatibility. The current experimental ZIP is not yet validated with these targets. See [compatibility research](../../research/mod-compatibility.md).
+- Compatibility targets explicitly requested by the owner: FFT Level Scaling, Harder Story Battles, and WotL Restoration. Difficulty Enhanced compatibility is not required. The current prototype is statically incompatible with Piracy/Balthier in WotL because IDs 359–361 are shared; the reviewed Mod Studio route cannot place allocated IDs 549–1023 into native command 36. Compatibility with Level Scaling and Harder Story Battles remains unverified. See [compatibility research](../../research/mod-compatibility.md).
 
 These are product requirements, not verified game behavior.
 
