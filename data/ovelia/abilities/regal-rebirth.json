@@ -1,0 +1,8 @@
+{
+  "Name": "Regal Rebirth",
+  "Description": "Royal revival magic that returns a fallen ally to full HP.",
+  "Id": 361,
+  "Like": 6,
+  "Action": { "CT": 9 },
+  "Experimental": true
+}
