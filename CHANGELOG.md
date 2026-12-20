@@ -1,30 +1,12 @@
 # Changelog
 
-All notable changes to this project will be documented here.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-There are no published mod releases yet. The current repository is a code-free template with documentation and declarative tool configuration, not a playable mod.
+All notable project changes are recorded here. There are no published mod releases or gameplay-verified features yet.
 
 ## [Unreleased]
 
-### Added
+### Changed
 
-- Independent FFT Story Recruits repository for the Delita, Milleuda, and Ovelia recruitment project.
-- Code-free initial template on `main`; implementation and its future feature branch are intentionally deferred.
-- Responsibility READMEs preserving Core, Application, character-plugin, adapter, host, test, data, packaging, and script boundaries without generating source/project files.
-- Architecture guide and ADR documenting inward dependencies and object-oriented design direction; dependency enforcement remains future work.
-- Project overview and explicit separation from the Legendary Jobs technical reference.
-- Draft object-oriented C# foundation design with a hexagonal core, application layer, explicit plugins, adapters, and a Reloaded-II host.
-- Native OpenCode V2 configuration with a read-only technical reference, conservative permissions, two read-only agents, and four prompt-only commands.
-- Explicit edit-deny coverage for the cached `fft-job-expansion@main` reference path.
-- Contributor workflow and portable EditorConfig defaults.
-- Proposed implementation testing strategy and CI requirements; these remain unimplemented and subject to future design approval.
-- AI contributor guidance in `AGENTS.md`.
-- WotL Restoration research notes identifying the Falls and chapel text-to-event associations, with unverified integration details clearly marked.
-- Approved research/planning design for the Delita, Milleuda, Ovelia, and Wiegraf recruitment arcs, including Ovelia's named exclusive magic variants, with implementation still gated on technical feasibility and separate approval.
-- Research register covering campaign chronology, event insertion conflicts, battle/roster risks (including the universal no-duplicate guest rule), candidate modding mechanisms, visual provenance, and unresolved runtime gates; no implementation or gameplay validation is claimed.
-- Ecosystem and development-tool acknowledgements in `CREDITS.md`, distinguishing actual research use from planned runtime dependencies.
-- Third-party notice inventory and redistribution requirements, including unresolved permission for direct WotL Restoration reuse.
-- MIT License for original project code and documentation, without relicensing third-party material.
+- Consolidated project, contribution, credit, and reuse guidance in `README.md`.
+- Removed standalone research/design documents and empty responsibility placeholders from the repository.
 
 [Unreleased]: https://github.com/unesprodrigofct/fft-story-recruits/commits/main

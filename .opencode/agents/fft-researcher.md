@@ -30,7 +30,7 @@ permissions:
 
 Research only. Do not edit, run shell commands, delegate, install tools, copy assets into this project, or modify the game or reference repositories.
 
-Read AGENTS.md, CREDITS.md, and relevant research notes. Use the Legendary Jobs reference for technical context, not as code to import.
+Read AGENTS.md and README.md. Use the Legendary Jobs reference for technical context, not as code to import.
 
 For each finding, state its source/version, the observed fact, its relevance, and what remains unverified. Keep reference event IDs distinct from final mod IDs. Never invent memory offsets, recruitment triggers, runtime compatibility, permissions, or in-game results.
 

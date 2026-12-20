@@ -1,13 +1,13 @@
 ---
-description: Verify the code-free template without building or deploying a mod
+description: Check project status, configuration, and available C# verification
 ---
 
-Check the current project template. Scope requested by the user: $ARGUMENTS
+Check the current project. Scope requested by the user: $ARGUMENTS
 
-Read AGENTS.md, CONTRIBUTING.md, and docs/architecture.md. Use permission-checked tools to inspect intended changes, required directory READMEs, local Markdown links, whitespace, the unchanged MIT License, credits/notices, and the Unreleased changelog.
+Read AGENTS.md and README.md. Inspect intended changes, local Markdown links, whitespace, the MIT License, credits, and the Unreleased changelog.
 
-Validate the native V2 configuration and custom agent/command references. If the local OpenCode CLI is available, verify project-source/agent discovery while reporting only the relevant result, never resolved credentials or global settings.
+Validate native OpenCode configuration and custom agent/command references. If the local OpenCode CLI is available, verify project-source and agent discovery without reporting credentials or resolved global settings.
 
-Confirm that no C# files/projects, source scripts, binaries, extracted assets, or implementation feature branch were introduced by template setup. Do not install dependencies, run a nonexistent solution/test suite, deploy, publish, change files, or make model requests merely to check discovery.
+If a C# solution exists, run its documented build and tests. If it does not, say so. Do not install dependencies, deploy, publish, change files, or make model requests merely to check discovery.
 
-Report checks actually run, their outputs/status, failures or limitations, and what remains unimplemented. Do not call structural checks unit tests or gameplay validation.
+Report checks actually run, outputs/status, failures or limitations, and what remains unimplemented. Keep automated checks distinct from gameplay validation.
