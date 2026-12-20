@@ -1,0 +1,11 @@
+{
+  "Job": 12,
+  "Command": 36,
+  "Preserve": [212, 167],
+  "Append": [359, 360, 361],
+  "AcceptedCollision": {
+    "Command": 225,
+    "Abilities": [359, 360, 361],
+    "Warning": "EXPERIMENTAL: replaces records used by Piracy. Unsafe for Piracy users; incompatible with Difficulty Enhanced. Local testing only; no deployment authorized."
+  }
+}

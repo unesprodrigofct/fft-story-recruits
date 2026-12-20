@@ -1,0 +1,9 @@
+{
+  "ModId": "fft.storyrecruits.ovelia.experimental",
+  "ModName": "FFT Story Recruits - Ovelia EXPERIMENTAL",
+  "ModAuthor": "FFT Story Recruits contributors",
+  "ModDescription": "LOCAL PROTOTYPE ONLY. Reuses Piracy IDs 359-361. Unsafe for Piracy users; incompatible with Difficulty Enhanced. English Enhanced data only. No gameplay validation.",
+  "ModDependencies": ["fftivc.utility.modloader"],
+  "OptionalDependencies": [],
+  "SupportedAppId": ["FFT_enhanced.exe"]
+}
