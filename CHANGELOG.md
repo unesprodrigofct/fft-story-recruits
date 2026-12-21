@@ -17,6 +17,7 @@ There are no published mod releases yet. The current repository is a code-free t
 - Reusable memory-adapter primitives for masked signature scans that fail closed on zero/multiple matches and signed RIP-relative address resolution. The target-build signatures are not embedded or claimed as verified.
 - Fingerprint extraction for roster and battle-unit snapshots using the documented offsets, enabling controlled before/guest/recruited snapshot comparisons without claiming the fingerprint itself proves recruitment.
 - Fingerprint matching across occupied roster slots, with explicit not-found, unique, and ambiguous results for controlled guest/recruitment comparisons.
+- Snapshot-backed implementation of `IRecruitmentRosterReader` using an injected verified identity map; missing identities return `Unknown`, present identities return `Ambiguous`, and only verified absent identities return `NotRecruited`.
 - Independent FFT Story Recruits repository for the Delita, Milleuda, and Ovelia recruitment project.
 - Code-free initial template on `main`; implementation and its future feature branch are intentionally deferred.
 - Responsibility READMEs preserving Core, Application, character-plugin, adapter, host, test, data, packaging, and script boundaries without generating source/project files.
