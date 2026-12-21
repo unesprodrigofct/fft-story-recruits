@@ -15,6 +15,7 @@ There are no published mod releases yet. The current repository is a code-free t
 - Pure C# decoder for the 54 persistent roster slots, validating the `0x258`-byte slot layout and empty-slot marker; it deliberately does not infer recruited-versus-guest status.
 - C# preflight validation for Mod Studio side-quest manifests and bundled event scripts, including traversal protection and the Framework's 10,236-byte script limit; this does not claim that a quest is playable.
 - Reusable memory-adapter primitives for masked signature scans that fail closed on zero/multiple matches and signed RIP-relative address resolution. The target-build signatures are not embedded or claimed as verified.
+- Fingerprint extraction for roster and battle-unit snapshots using the documented offsets, enabling controlled before/guest/recruited snapshot comparisons without claiming the fingerprint itself proves recruitment.
 - Independent FFT Story Recruits repository for the Delita, Milleuda, and Ovelia recruitment project.
 - Code-free initial template on `main`; implementation and its future feature branch are intentionally deferred.
 - Responsibility READMEs preserving Core, Application, character-plugin, adapter, host, test, data, packaging, and script boundaries without generating source/project files.
