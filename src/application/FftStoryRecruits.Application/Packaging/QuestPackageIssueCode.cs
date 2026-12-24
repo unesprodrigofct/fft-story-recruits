@@ -9,5 +9,11 @@ public enum QuestPackageIssueCode
     InvalidEvent,
     InvalidScriptPath,
     MissingScript,
-    ScriptTooLarge
+    ScriptTooLarge,
+    MissingBattleFile,
+    InvalidBattleFile,
+    UnresolvedEventReference,
+    InvalidRumor,
+    InvalidStart,
+    InvalidMarker
 }

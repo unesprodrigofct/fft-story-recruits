@@ -5,9 +5,9 @@ public static class WiegrafRecruitmentBattle
     public static RecruitmentBattlePlan Create()
         => new(
             Array.AsReadOnly(new[] { BattleCharacter.Ramza, BattleCharacter.Milleuda }),
-            BattleCharacter.Wiegraf,
+            new BattleUnitDeployment(BattleCharacter.Wiegraf, BattleTeam.Blue, HasControl: false),
             EnemyFaction: BattleEnemyFaction.Demons,
-            RequiredEnemyDefeats: 5,
+            VictoryCondition: RecruitmentVictoryCondition.DefeatEnemyCount(5),
             GuestMustSurvive: true,
             AllowsPlayerPartySelection: false);
 }

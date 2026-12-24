@@ -16,5 +16,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\application\FftStoryRecruits.Application\FftStoryRecruits.Application.csproj" />
+    <ProjectReference Include="..\..\src\adapters\FftStoryRecruits.Adapters.ModStudio\FftStoryRecruits.Adapters.ModStudio.csproj" />
   </ItemGroup>
 </Project>

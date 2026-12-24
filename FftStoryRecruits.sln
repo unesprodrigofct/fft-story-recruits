@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FftStoryRecruits.Adapters.M
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FftStoryRecruits.Adapters.Tests", "tests\FftStoryRecruits.Adapters.Tests\FftStoryRecruits.Adapters.Tests.csproj", "{4C929741-3D6F-4CB0-A003-4730F7872DDC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FftStoryRecruits.Adapters.ModStudio", "src\adapters\FftStoryRecruits.Adapters.ModStudio\FftStoryRecruits.Adapters.ModStudio.csproj", "{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -101,6 +103,18 @@ Global
 		{4C929741-3D6F-4CB0-A003-4730F7872DDC}.Release|x64.Build.0 = Release|Any CPU
 		{4C929741-3D6F-4CB0-A003-4730F7872DDC}.Release|x86.ActiveCfg = Release|Any CPU
 		{4C929741-3D6F-4CB0-A003-4730F7872DDC}.Release|x86.Build.0 = Release|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Debug|x64.Build.0 = Debug|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Debug|x86.Build.0 = Debug|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Release|x64.ActiveCfg = Release|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Release|x64.Build.0 = Release|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Release|x86.ActiveCfg = Release|Any CPU
+		{DD6EB9C7-883A-49B9-91C7-4D7DA84A15F9}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

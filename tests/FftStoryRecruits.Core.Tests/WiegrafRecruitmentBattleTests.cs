@@ -14,8 +14,12 @@ public sealed class WiegrafRecruitmentBattleTests
             new[] { BattleCharacter.Ramza, BattleCharacter.Milleuda },
             plan.PlayerControlledCharacters);
         Assert.Equal(BattleCharacter.Wiegraf, plan.GuestCharacter);
+        Assert.NotNull(plan.GuestDeployment);
+        Assert.Equal(BattleTeam.Blue, plan.GuestDeployment!.Team);
+        Assert.False(plan.GuestDeployment.HasControl);
+        Assert.DoesNotContain(BattleCharacter.Wiegraf, plan.PlayerControlledCharacters);
         Assert.Equal(BattleEnemyFaction.Demons, plan.EnemyFaction);
-        Assert.Equal(5, plan.RequiredEnemyDefeats);
+        Assert.Equal(RecruitmentVictoryCondition.DefeatEnemyCount(5), plan.VictoryCondition);
         Assert.True(plan.GuestMustSurvive);
         Assert.False(plan.AllowsPlayerPartySelection);
     }

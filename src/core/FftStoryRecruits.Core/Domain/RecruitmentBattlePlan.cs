@@ -2,8 +2,11 @@ namespace FftStoryRecruits.Core.Domain;
 
 public sealed record RecruitmentBattlePlan(
     IReadOnlyList<BattleCharacter> PlayerControlledCharacters,
-    BattleCharacter GuestCharacter,
+    BattleUnitDeployment? GuestDeployment,
     BattleEnemyFaction EnemyFaction,
-    int RequiredEnemyDefeats,
+    RecruitmentVictoryCondition VictoryCondition,
     bool GuestMustSurvive,
-    bool AllowsPlayerPartySelection);
+    bool AllowsPlayerPartySelection)
+{
+    public BattleCharacter? GuestCharacter => GuestDeployment?.Character;
+}
