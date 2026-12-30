@@ -9,7 +9,10 @@ There are no published mod releases yet. The current repository is a code-free t
 
 ### Added
 
-- Independent FFT Story Recruits repository for the Delita, Milleuda, and Ovelia recruitment project.
+- Three-character implementation design and reconciled implementation-facing scope for Gaffgarion, Delita, and Ovelia; runtime and gameplay remain unimplemented and gated.
+- Requirements/evidence/unknowns matrix for the three in-scope characters, with missing technical evidence kept explicit.
+- Runtime/integration ADR recording the deferred baseline and the evidence needed before scaffolding or dependency adoption.
+- Initial independent FFT Story Recruits repository, originally documenting Delita, Milleuda, and Ovelia recruitment.
 - Code-free initial template on `main`; implementation and its future feature branch are intentionally deferred.
 - Responsibility READMEs preserving Core, Application, character-plugin, adapter, host, test, data, packaging, and script boundaries without generating source/project files.
 - Architecture guide and ADR documenting inward dependencies and object-oriented design direction; dependency enforcement remains future work.
