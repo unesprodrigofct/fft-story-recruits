@@ -6,6 +6,13 @@ namespace FftStoryRecruits.Application.Tests.Eligibility;
 
 public sealed class RecruitmentEligibilityPolicyTests
 {
+    [Fact]
+    public void EligibilityAssessment_rejects_a_null_character_id()
+    {
+        Assert.Throws<ArgumentNullException>(() =>
+            new EligibilityAssessment(null!, EligibilityOutcome.Eligible));
+    }
+
     [Theory]
     [InlineData(RosterObservation.Recruited, EligibilityOutcome.Eligible)]
     [InlineData(RosterObservation.Guest, EligibilityOutcome.NotRecruited)]

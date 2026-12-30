@@ -9,7 +9,19 @@ public enum EligibilityOutcome
     StateUnavailable
 }
 
-public sealed record EligibilityAssessment(CharacterId CharacterId, EligibilityOutcome Outcome);
+public sealed record EligibilityAssessment
+{
+    public CharacterId CharacterId { get; }
+
+    public EligibilityOutcome Outcome { get; }
+
+    public EligibilityAssessment(CharacterId characterId, EligibilityOutcome outcome)
+    {
+        ArgumentNullException.ThrowIfNull(characterId);
+        CharacterId = characterId;
+        Outcome = outcome;
+    }
+}
 
 public static class RecruitmentEligibilityPolicy
 {
