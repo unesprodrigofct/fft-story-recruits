@@ -6,6 +6,12 @@ namespace FftStoryRecruits.Core.Tests.Domain;
 public sealed class CharacterRegistryTests
 {
     [Fact]
+    public void CharacterDefinition_rejects_a_null_identity()
+    {
+        Assert.Throws<ArgumentNullException>(() => new CharacterDefinition(null!));
+    }
+
+    [Fact]
     public void Register_appends_unique_character_ids_in_order()
     {
         var registry = new CharacterRegistry();
