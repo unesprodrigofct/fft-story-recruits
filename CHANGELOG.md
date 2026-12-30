@@ -3,19 +3,21 @@
 All notable changes to this project will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-There are no published mod releases yet. The current repository is a code-free template with documentation and declarative tool configuration, not a playable mod.
+There are no published mod releases yet. The current repository contains a tested shared foundation, not a playable mod; game and loader integrations remain deferred.
 
 ## [Unreleased]
 
 ### Added
 
+- .NET 10 Core/Application solution and xUnit test harness for character identity, duplicate-safe registration, recruited-versus-guest eligibility, explicit capability outcomes, and production project-reference direction.
+- Approved shared-foundation design and an ADR that separates the .NET test baseline from deferred game integration.
 - Three-character implementation design and reconciled implementation-facing scope for Gaffgarion, Delita, and Ovelia; runtime and gameplay remain unimplemented and gated.
 - Requirements/evidence/unknowns matrix for the three in-scope characters, with missing technical evidence kept explicit.
 - Runtime/integration ADR recording the deferred baseline and the evidence needed before scaffolding or dependency adoption.
 - Initial independent FFT Story Recruits repository, originally documenting Delita, Milleuda, and Ovelia recruitment.
-- Code-free initial template on `main`; implementation and its future feature branch are intentionally deferred.
+- Original code-free template baseline on `main`; the shared foundation is now implemented without game integration.
 - Responsibility READMEs preserving Core, Application, character-plugin, adapter, host, test, data, packaging, and script boundaries without generating source/project files.
-- Architecture guide and ADR documenting inward dependencies and object-oriented design direction; dependency enforcement remains future work.
+- Architecture guidance and ADR documenting inward dependencies; automated tests now enforce the Core/Application production project-reference direction.
 - Project overview and explicit separation from the Legendary Jobs technical reference.
 - Draft object-oriented C# foundation design with a hexagonal core, application layer, explicit plugins, adapters, and a Reloaded-II host.
 - Native OpenCode V2 configuration with a read-only technical reference, conservative permissions, two read-only agents, and four prompt-only commands.
