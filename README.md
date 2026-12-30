@@ -4,7 +4,10 @@ An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project foc
 
 ## Status
 
-**Code-free template.** This repository contains documented architecture folders and native OpenCode configuration, not a playable mod. No C# solution, implemented adapters/plugins, unit-test suite, or build CI exists yet.
+**Code-free template.** This repository contains project documentation and
+native OpenCode configuration, not a playable mod. Experimental Ovelia ability
+JSON files are present, but no C# solution, implemented adapters/plugins, or
+verified in-game behavior exists.
 
 ## Repository workflow
 
@@ -33,7 +36,10 @@ they are not part of the current implementation scope.
 
 ## Architecture template
 
-C# with object-oriented design and a modular hexagonal architecture: a game-independent core, application use cases, explicit plugin contracts, external adapters, and one Reloaded-II host/package.
+The future engineering direction is object-oriented C# with a game-independent
+core, application use cases, explicit character modules, external adapters,
+and one host/package. This is a design direction, not an approved runtime or
+implemented architecture.
 
 - [Three-character implementation design](docs/superpowers/specs/2026-12-29-three-character-implementation-design.md).
 - [Requirements/evidence/unknowns matrix](docs/research/three-character-requirements-evidence-matrix.md).
