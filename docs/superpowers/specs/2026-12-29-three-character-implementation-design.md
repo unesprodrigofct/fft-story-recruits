@@ -35,15 +35,15 @@ that a mod feature, runtime, integration, or gameplay behavior is implemented.
 
 ## Approaches
 
-1. **Add a scoped implementation design and leave historical documents intact
-   (selected).** This makes the three-character scope authoritative for
-   implementation while preserving provenance and prior research.
-2. **Rewrite the existing multi-character arc design.** This would blur the
-   history of previously approved narrative research and is not needed to
-   scope this implementation.
-3. **Treat reserved folders or old README text as the registry.** This would
-   leave conflicting character ownership and stale Ovelia skill names in
-   implementation-facing documentation.
+1. **Keep a self-contained three-character implementation design (selected).**
+   This makes the current scope and its evidence gates explicit without relying
+   on outdated implementation-facing documents.
+2. **Continue using older multi-character documents as implementation
+   authority.** This would leave conflicting recruit ownership and stale
+   Ovelia skill names in the current scope.
+3. **Infer implementation behavior from reserved folders or prototypes.** This
+   would turn placeholders and unverified data into unsupported compatibility
+   claims.
 
 ## Character requirements
 
@@ -67,9 +67,9 @@ that a mod feature, runtime, integration, or gameplay behavior is implemented.
 - Delita is in scope for recruitment and later story appearances; preserve
   native jobs and progression unless an approved requirement and verified
   integration need a change.
-- The earlier story-arc design proposes a Chapter 2 opening ambush. Research
-  notes an existing Delita/Ovelia battle at Zeirchele Falls and requires a
-  distinct insertion point that does not replace or duplicate that sequence.
+- The scoped plan proposes a Chapter 2 opening ambush and notes an existing
+  Delita/Ovelia battle at Zeirchele Falls. A distinct insertion point that does
+  not replace or duplicate that sequence remains unverified.
 - The exact insertion, guest-to-roster transition, persistence, and handling
   of later guest appearances are **a confirmar**. No event ID or roster
   mechanism is selected.
@@ -98,10 +98,10 @@ that a mod feature, runtime, integration, or gameplay behavior is implemented.
   shared fact that Delita is recruited, not on Delita module types.
 - Core remains independent of game memory layouts, hooks, loader APIs,
   serialization, and filesystem operations.
-- The existing Milleuda reserved directory is historical template context,
-  not a fourth module or future registry entry for this implementation.
-- Historical multi-character specs and research remain intact and must not be
-  treated as authority to add out-of-scope recruits.
+- Milleuda and Wiegraf are not fourth/fifth modules or future registry entries
+  for this implementation.
+- Outdated multi-character documents are not required inputs to this design
+  and are not restored by this PR.
 
 ## Compatibility and evidence gates
 

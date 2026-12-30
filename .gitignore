@@ -17,6 +17,7 @@ TestResults/
 .DS_Store
 Thumbs.db
 .worktrees/
+/docs/discord/
 
 # Credentials and local configuration
 .env
