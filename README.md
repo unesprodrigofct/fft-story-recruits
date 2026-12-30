@@ -1,6 +1,6 @@
 # FFT Story Recruits
 
-An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project focused on recruiting Delita, Milleuda, and Ovelia while preserving their story appearances.
+An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project focused on recruiting Gaffgarion, Delita, and Ovelia while preserving their story appearances.
 
 ## Status
 
@@ -10,23 +10,29 @@ An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project foc
 
 The initial `main` branch is a code-free project template: documented architecture folders, declarative OpenCode setup, overview, contributor instructions, license, credits, third-party notices, changelog, research, and design documents.
 
-No C# files, projects, runtime hooks, or gameplay implementation belong to this initial template. Create a feature branch for implementation later, after the relevant design is approved. No feature branch has been created yet.
+No C# files, projects, runtime hooks, or gameplay implementation belong to the initial template. The three-character implementation design is documented, but runtime and integration gates remain unresolved; no gameplay implementation is present.
 
 ## Requested features
 
-- Recruit Delita after Chapter 1, with story-driven job progression.
-- Recruit Milleuda after Balias Swale in Chapter 2, with a black recolor, Death Knight progression, HP/MP absorption, and interactions with Wiegraf.
-- Recruit Ovelia through an optional Delita-only escort battle inspired by War of the Lions.
+- Recruit Gaffgarion only through a separate optional event after his final Lionel Castle Gate confrontation; earlier confrontations do not recruit him.
+- Recruit Delita through an approved story event while preserving original guest appearances; the exact insertion and persistence behavior remain to be verified.
+- Recruit Ovelia through an optional post-Lionel escort: Delita is the only player-controlled unit, Ovelia is AI-controlled, and recruited Delita is a prerequisite.
 - Preserve CPU-controlled guest roles without duplicating recruited characters.
-- Give Ovelia independent abilities named **Royal Grace**, **Sacred Rebirth**, and **Crown's Judgment**, with faster casting and no changes to White Mage.
+- Give Ovelia separate abilities **Royal Radiance**, **Crown's Grace**, and **Regal Rebirth**, with shorter casting times and no changes to the original White Mage skills; technical feasibility and exact values remain unverified.
 
 Event triggers, character identities, roster persistence, and game integration remain to be verified. These are requirements, not implemented features.
+
+Milleuda and Wiegraf remain in historical research and older design material;
+they are not part of the current implementation scope.
 
 ## Architecture template
 
 C# with object-oriented design and a modular hexagonal architecture: a game-independent core, application use cases, explicit plugin contracts, external adapters, and one Reloaded-II host/package.
 
 - [Architecture and reserved directories](docs/architecture.md).
+- [Three-character implementation design](docs/superpowers/specs/2026-12-29-three-character-implementation-design.md).
+- [Requirements/evidence/unknowns matrix](docs/research/three-character-requirements-evidence-matrix.md).
+- [Runtime and integration baseline decision](docs/adr/0002-runtime-and-integration-baseline.md) — explicitly deferred pending approved target evidence.
 - [Code-free template scope](docs/superpowers/specs/2026-12-19-code-free-template-design.md).
 - [Contributing and OpenCode commands](CONTRIBUTING.md).
 - [Native OpenCode configuration](opencode.jsonc).

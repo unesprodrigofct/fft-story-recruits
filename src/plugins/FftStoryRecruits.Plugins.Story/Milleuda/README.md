@@ -1,9 +1,8 @@
-# Milleuda Module — Reserved
+# Milleuda — Historical Template Area (Out of Scope)
 
-Future ownership boundary for recruitment, Death Knight progression, black recoloring, HP/MP absorption, and Wiegraf interactions.
+This directory is retained as historical template context only. Milleuda is
+not an in-scope recruit or future story module for the current three-character
+implementation design.
 
-- Depend on Application/Core contracts, never concrete adapters or host.
-- Survival and recruitment events require a separate gameplay design.
-- Do not copy sprites, dialogue, or scripts without applicable rights and provenance.
-
-Template only: no plugin implementation, artwork, or C# project exists here.
+Older research and design references to Milleuda and Wiegraf remain historical;
+they do not authorize implementation or host registration.

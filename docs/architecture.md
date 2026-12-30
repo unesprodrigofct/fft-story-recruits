@@ -22,7 +22,7 @@ These arrows describe allowed future dependencies, not existing project referenc
 | Core / Domain | Domain objects, value types, invariants, and lifecycle rules | None |
 | Core / Ports | Small domain-facing outbound contracts | Core domain |
 | Application | Use-case orchestration and application-level plugin contracts | Core |
-| Story plugins | Delita, Milleuda, and Ovelia feature declarations | Application and Core |
+| Story plugins | Gaffgarion, Delita, and Ovelia feature declarations | Application and Core |
 | Adapters | Translate external APIs/formats and implement outbound ports | Application and Core |
 | Host | Construct adapters, register plugins, and connect the loader lifecycle | Required inward projects |
 
@@ -37,8 +37,8 @@ src/
     Ports/
   application/FftStoryRecruits.Application/
   plugins/FftStoryRecruits.Plugins.Story/
+    Gaffgarion/
     Delita/
-    Milleuda/
     Ovelia/
   adapters/
     FftStoryRecruits.Adapters.Reloaded/
@@ -51,7 +51,10 @@ tests/
   FftStoryRecruits.Architecture.Tests/
 ```
 
-Each reserved area contains only a responsibility README. One eventual host/package can include the three explicitly registered character modules; this is not a dynamic plugin-loading system.
+Each in-scope reserved area contains only a responsibility README. One
+eventual host/package can include exactly the Gaffgarion, Delita, and Ovelia
+modules; the historical Milleuda directory is not a module in this
+implementation scope. This is not a dynamic plugin-loading system.
 
 ## Object-oriented direction
 
@@ -80,4 +83,4 @@ No classes or contracts are defined by this template. Exact APIs, framework targ
 
 Architecture enforcement, compilation, packaging, and gameplay validation remain unimplemented. Do not run a nonexistent solution or claim a green unit-test suite.
 
-See [the architecture decision](adr/0001-hexagonal-template.md), [template scope](superpowers/specs/2026-12-19-code-free-template-design.md), and [future foundation design](superpowers/specs/2026-12-19-repository-foundation-design.md).
+See [the architecture decision](adr/0001-hexagonal-template.md), [template scope](superpowers/specs/2026-12-19-code-free-template-design.md), the [three-character implementation design](superpowers/specs/2026-12-29-three-character-implementation-design.md), and [future foundation design](superpowers/specs/2026-12-19-repository-foundation-design.md).
