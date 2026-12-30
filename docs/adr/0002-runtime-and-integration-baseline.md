@@ -1,35 +1,40 @@
 # ADR 0002: Runtime and Integration Baseline
 
-- Status: Deferred — no implementation target or dependency approved
+- Status: Shared .NET baseline approved; game integration deferred
 - Date: 2026-12-29
 
 ## Context
 
-The three-character implementation requires a known target game/build and
-compatible loader/tooling before project generation. The
-[requirements/evidence matrix](../research/three-character-requirements-evidence-matrix.md)
-and current project data do not establish a user-approved target baseline.
+The shared Core/Application contracts and tests can be implemented without a
+game installation, game IDs, loader APIs, or native formats. Their .NET
+framework can therefore be selected independently from the still-unverified
+game integration.
 
 ## Decision
 
-Defer selection of the game/build, SDK/runtime, loader integration, event
-authoring mechanism, and all package dependencies. The project remains
-code-free. This is an explicit no-go for scaffolding, adapter implementation,
-dependency installation, packaging, and compatibility claims until the
-required target evidence is supplied or approved and the relevant capabilities
-are verified.
-
-No runtime, SDK, loader package, event library, Mod Studio component, or other
-third-party package is approved as a dependency by this ADR.
+- Use .NET SDK 10 and `net10.0` for the shared Core, Application, and test
+  projects only. The repository requests SDK 10.0.100 with feature-band
+  roll-forward; the implementation was verified with SDK 10.0.405.
+- Use Microsoft.NET.Test.Sdk 18.13.0 (MIT), xunit 2.9.3 (Apache-2.0), and
+  xunit.runner.visualstudio 4.0.2 (Apache-2.0) as test-only dependencies. They
+  are not included in a mod package, so this PR does not bundle third-party
+  runtime components.
+- Keep the target game/build, loader integration, event authoring mechanism,
+  Mod Studio version/compatibility, and all game/runtime integration
+  dependencies deferred.
+- Mod Studio is the preferred future authoring integration, outside Core. It
+  is not a package dependency in this PR. No Reloaded adapter or Sprite Port
+  integration is included; sprites are not changed.
 
 ## Current evidence boundary
 
 - The intended game edition/build and loader versions have not been approved
-  for this implementation.
+  for integration.
 - Existing experimental Ovelia ability JSON files are not proof of supported
   IDs, effects, personal ownership, runtime compatibility, or in-game behavior.
-- No SDK, runtime, loader package, event library, Mod Studio component, or
-  other third-party dependency is approved by this ADR.
+- The .NET 10 SDK is approved for the integration-free shared projects only.
+- No loader package, event library, Mod Studio component, or game integration
+  dependency is approved by this ADR.
 - Outdated research notes and candidate tool claims are not carried forward as
   compatibility evidence in this decision.
 
@@ -45,19 +50,20 @@ third-party package is approved as a dependency by this ADR.
 4. Dependency and license/notice review for any component proposed for actual
    adoption.
 
-If this evidence is unavailable, keep the baseline deferred and continue only
-independent documentation work. Do not silently retarget to match an installed
-SDK or infer support from a tool's advertised feature list.
+If this evidence is unavailable, keep game integration deferred. Do not infer
+support from the shared project's .NET target or from a tool's advertised
+feature list.
 
 ## Consequences
 
-- The code-free template remains unchanged at the product-code level.
-- Task 1.3 of the implementation plan is complete as an explicit deferral;
-  runtime-dependent foundation work remains blocked.
+- Core/Application contracts and automated tests can build without a game
+  install.
+- The approved framework target does not imply support for Mod Studio,
+  Reloaded-II, the game, events, roster persistence, or abilities.
 - Story requirements and evidence gathering can continue without claiming
   that a feature is technically supported.
 
 ## References
 
+- [PR 2 shared foundation design](../superpowers/specs/2026-12-29-pr2-shared-foundation-design.md)
 - [Three-character implementation design](../superpowers/specs/2026-12-29-three-character-implementation-design.md)
-- [Three-character requirements/evidence matrix](../research/three-character-requirements-evidence-matrix.md)

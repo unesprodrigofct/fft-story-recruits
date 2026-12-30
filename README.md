@@ -4,22 +4,20 @@ An independent **Final Fantasy Tactics: The Ivalice Chronicles** mod project foc
 
 ## Status
 
-**Code-free template.** This repository contains project documentation and
-native OpenCode configuration, not a playable mod. Experimental Ovelia ability
-JSON files are present, but no C# solution, implemented adapters/plugins, or
-verified in-game behavior exists.
+**Shared foundation only; not a playable mod.** The repository has game-
+independent Core/Application contracts and automated tests on .NET 10.
+Experimental Ovelia ability JSON files are present, but no implemented
+adapters/plugins or verified in-game behavior exists.
 
 ## Repository workflow
 
-The current `main` branch is a code-free template with native OpenCode
-configuration, this overview, a changelog, and the licensed project material.
-Outdated architecture and research documents are intentionally not restored by
-this change.
+The shared foundation is built and tested independently of any game install.
+Game and loader integration remain deferred; the approved .NET baseline does
+not establish compatibility with Mod Studio, Reloaded-II, or the game.
 
-No C# projects, runtime hooks, or playable integration are present. Experimental
-Ovelia ability JSON files exist under `data/ovelia/`; they do not establish
-target compatibility or in-game behavior. Runtime and integration gates remain
-unresolved.
+Experimental Ovelia ability JSON files exist under `data/ovelia/`; they do not
+establish target compatibility or in-game behavior. No runtime hooks, adapters,
+or playable integration are present.
 
 ## Requested features
 
@@ -34,19 +32,26 @@ Event triggers, character identities, roster persistence, and game integration r
 Milleuda and Wiegraf remain in historical research and older design material;
 they are not part of the current implementation scope.
 
-## Architecture template
+## Shared foundation and future architecture
 
-The future engineering direction is object-oriented C# with a game-independent
-core, application use cases, explicit character modules, external adapters,
-and one host/package. This is a design direction, not an approved runtime or
-implemented architecture.
+Core owns game-independent identity and registration invariants. Application
+depends on Core and owns recruited-state eligibility and explicit capability
+readiness outcomes. Future character modules and integrations remain outside
+this PR.
 
+- [PR 2 shared foundation design](docs/superpowers/specs/2026-12-29-pr2-shared-foundation-design.md).
 - [Three-character implementation design](docs/superpowers/specs/2026-12-29-three-character-implementation-design.md).
 - [Requirements/evidence/unknowns matrix](docs/research/three-character-requirements-evidence-matrix.md).
 - [Runtime and integration baseline decision](docs/adr/0002-runtime-and-integration-baseline.md) — explicitly deferred pending approved target evidence.
 - [Native OpenCode configuration](opencode.jsonc).
 - [Changelog](CHANGELOG.md).
 - [AI contributor instructions](AGENTS.md).
+
+## Development checks
+
+Requires the .NET 10 SDK. Run `dotnet test FFTStoryRecruits.sln` to verify the
+shared contracts and project-reference boundaries. These tests do not validate
+Mod Studio, a loader, or in-game behavior.
 
 OpenCode provides `/project-check`, `/architecture-review`, `/research-event`, and `/session-handoff`. Custom review/research agents are read-only; personal models/credentials and global configuration are not changed.
 
